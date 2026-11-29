@@ -1543,3 +1543,125 @@
     });
   });
 </script>
+
+<script>
+  (function() {
+    // إيقاف أي محاكاة عشوائية قديمة إن وجدت
+    if (window._simInterval) clearInterval(window._simInterval);
+
+    let realPingHistory = [];
+    let realJitterHistory = [];
+
+    function pushRealPoint(pingVal, jitterVal) {
+      if (typeof pingVal === 'number' && !isNaN(pingVal)) {
+        realPingHistory.push(pingVal);
+        if (realPingHistory.length > 10) realPingHistory.shift();
+      }
+      if (typeof jitterVal === 'number' && !isNaN(jitterVal)) {
+        realJitterHistory.push(jitterVal);
+        if (realJitterHistory.length > 10) realJitterHistory.shift();
+      }
+      if (typeof pingData !== 'undefined' && realPingHistory.length > 0) {
+        pingData = realPingHistory.slice();
+      }
+      if (typeof jitterData !== 'undefined' && realJitterHistory.length > 0) {
+        jitterData = realJitterHistory.slice();
+      }
+    }
+
+    function renderServersList(st) {
+      const list = (st && Array.isArray(st.servers)) ? st.servers : [];
+      if (!list.length) {
+        openWahshModal('خوادم DNS', '<div>لا توجد بيانات خوادم متاحة حالياً.</div>');
+        return;
+      }
+      const rows = list.map(s => {
+        const pingLabel = (typeof s.ping === 'number') ? `${s.ping} ms` : (s.status || 'غير متاح');
+        const jitterLabel = (typeof s.jitter === 'number') ? `${s.jitter} ms` : '--';
+        return `
+          <div class="wahsh-item-row ${s.active ? 'active-srv' : ''}" onclick="selectManualServer('${s.ip}')">
+            <div>
+              <div style="font-weight:800;color:#fff;">${s.active ? '✔ ' : ''}${s.name} <span style="color:#25d0e6;">(${s.ip})</span></div>
+              <div style="color:#9cb4bc;font-size:10.5px;">${s.region} • ${s.category} • جيتر ${jitterLabel} • ${s.status || ''}</div>
+            </div>
+            <button class="wahsh-pill-btn">${pingLabel}</button>
+          </div>
+        `;
+      }).join('');
+      openWahshModal(`خوادم DNS الحية (${list.length})`, rows);
+    }
+
+    window.scanServers = function() {
+      const st = bridgeCall('scanServers') || window.latestNativeState;
+      if (st) renderServersList(st);
+      else openWahshModal('خوادم DNS', '<div>جاري قراءة حالة الشبكة والخوادم...</div>');
+    };
+
+    window.onNativeStateUpdate = function(jsonStr) {
+      try {
+        const st = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
+        window.latestNativeState = st;
+        wahshState = st;
+
+        const connected = !!st.networkConnected;
+        const transport = st.networkTransport || 'غير متصل';
+
+        const badgeSpan = document.querySelector('.status-badge span');
+        if (badgeSpan) {
+          badgeSpan.innerText = connected ? transport : 'غير متصل';
+          badgeSpan.style.color = connected ? '#18e079' : '#ff6b6b';
+        }
+
+        const pingEl = document.getElementById('pingVal');
+        const jitterEl = document.getElementById('jitterVal');
+        const pDeltaEl = document.getElementById('pingDelta');
+        const jDeltaEl = document.getElementById('jitterDelta');
+        const srvPingEl = document.getElementById('serverPing');
+
+        const hasPing = typeof st.ping === 'number';
+        const hasJitter = typeof st.jitter === 'number';
+
+        if (pingEl) {
+          pingEl.innerHTML = hasPing ? `${st.ping} <small>ms</small>` : `-- <small>ms</small>`;
+        }
+        if (jitterEl) {
+          jitterEl.innerHTML = hasJitter ? `${st.jitter} <small>ms</small>` : `-- <small>ms</small>`;
+        }
+        if (pDeltaEl) pDeltaEl.innerText = hasPing ? 'حي' : '';
+        if (jDeltaEl) jDeltaEl.innerText = hasJitter ? 'حي' : '';
+
+        const srvInfo = document.querySelector('.server-info');
+        if (srvInfo) {
+          srvInfo.innerHTML =
+            `<div>الخادم: <strong>${st.serverName || '--'}</strong></div>` +
+            `<div>الشبكة (${transport}): <span class="ping-highlight" id="serverPing">${hasPing ? st.ping + ' ms' : (connected ? 'فحص...' : 'غير متصل')}</span></div>`;
+        }
+
+        if (hasPing || hasJitter) {
+          pushRealPoint(hasPing ? st.ping : null, hasJitter ? st.jitter : null);
+          if (typeof drawChart === 'function') drawChart();
+        }
+
+        const autoChk = document.getElementById('autoSwitch');
+        const autoSt = document.getElementById('autoStatus');
+        if (autoChk && typeof st.autoSwitch === 'boolean') autoChk.checked = st.autoSwitch;
+        if (autoSt) {
+          autoSt.innerText = st.autoSwitch ? '• يعمل الآن' : '• متوقف';
+          autoSt.style.color = st.autoSwitch ? '#18e079' : '#8ea5ad';
+        }
+
+        const thrEl = document.getElementById('thresholdVal');
+        if (thrEl && st.threshold) thrEl.innerText = `≥ ${st.threshold}% ⌄`;
+
+        const cdEl = document.getElementById('cooldownVal');
+        if (cdEl && st.cooldown) cdEl.innerText = `${st.cooldown} ث ⌄`;
+
+        const backdrop = document.getElementById('wahshModalBackdrop');
+        const titleEl = document.getElementById('wahshModalTitle');
+        if (backdrop && backdrop.classList.contains('open') && titleEl && titleEl.innerText.includes('خوادم DNS')) {
+          renderServersList(st);
+        }
+      } catch (e) {}
+    };
+  })();
+</script>
