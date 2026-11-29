@@ -34,7 +34,6 @@
     overflow-x: hidden;
   }
 
-  /* الهيدر العلوي */
   .header {
     display: grid;
     grid-template-columns: 76px 1fr 76px;
@@ -76,7 +75,6 @@
     color: var(--neon-green);
     line-height: 1.05;
     text-shadow: 0 0 16px rgba(24, 224, 121, 0.55);
-    letter-spacing: -0.5px;
   }
 
   .brand-sub {
@@ -98,7 +96,6 @@
     text-shadow: 0 0 8px rgba(24, 224, 121, 0.45);
   }
 
-  /* البطاقات ذات الإطار النيون */
   .cyber-card {
     background: linear-gradient(180deg, rgba(12, 26, 31, 0.9) 0%, rgba(7, 16, 20, 0.94) 100%);
     border: 1.5px solid rgba(29, 125, 116, 0.78);
@@ -108,7 +105,6 @@
     box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55), inset 0 0 14px rgba(24, 224, 121, 0.07);
   }
 
-  /* القسم العلوي */
   .top-grid {
     display: grid;
     grid-template-columns: 1.38fr 1fr;
@@ -155,7 +151,6 @@
     box-shadow: 0 0 7px var(--neon-cyan);
   }
 
-  /* أرقام البينغ والجيتر */
   .metrics-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -187,25 +182,20 @@
   }
 
   .metric-val {
-    font-size: 20px;
+    font-size: 15.5px;
     font-weight: 900;
     color: #ffffff;
-    line-height: 1.1;
-  }
-
-  .metric-val small {
-    font-size: 11px;
-    font-weight: 700;
-    color: #c2d6dc;
+    line-height: 1.15;
+    white-space: nowrap;
   }
 
   .metric-delta {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
     color: var(--neon-green);
+    white-space: nowrap;
   }
 
-  /* الرسم البياني */
   .chart-wrap {
     position: relative;
     width: 100%;
@@ -236,7 +226,6 @@
     gap: 10px;
   }
 
-  /* بطاقة الخادم النشط */
   .radar-container {
     display: flex;
     justify-content: center;
@@ -289,7 +278,6 @@
     display: inline-block;
   }
 
-  /* المحرك والإعدادات التلقائية */
   .engine-card {
     margin-bottom: 10px;
     background: linear-gradient(120deg, rgba(11, 24, 29, 0.94) 0%, rgba(11, 38, 36, 0.9) 100%);
@@ -316,11 +304,7 @@
     flex-shrink: 0;
   }
 
-  .switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
+  .switch input { opacity: 0; width: 0; height: 0; }
 
   .slider {
     position: absolute;
@@ -351,9 +335,7 @@
     box-shadow: 0 0 12px rgba(24, 224, 121, 0.45);
   }
 
-  input:checked + .slider:before {
-    transform: translateX(19px);
-  }
+  input:checked + .slider:before { transform: translateX(19px); }
 
   .setting-item {
     text-align: center;
@@ -362,20 +344,9 @@
     cursor: pointer;
   }
 
-  .setting-item .lbl {
-    font-size: 11px;
-    color: #9cb4bc;
-  }
+  .setting-item .lbl { font-size: 11px; color: #9cb4bc; }
+  .setting-item .val { font-size: 12.5px; font-weight: 800; color: #ffffff; margin-top: 2px; direction: ltr; }
 
-  .setting-item .val {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: #ffffff;
-    margin-top: 2px;
-    direction: ltr;
-  }
-
-  /* البطاقات التكتيكية */
   .section-header {
     display: flex;
     align-items: center;
@@ -400,9 +371,7 @@
     border-radius: 12px;
     padding: 10px 8px 9px;
     cursor: pointer;
-    position: relative;
     transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: inset 0 0 10px rgba(37, 208, 230, 0.05);
   }
 
   .tac-card:active {
@@ -450,7 +419,6 @@
     margin-top: 1px;
   }
 
-  /* الفوتر */
   .footer-bar {
     display: grid;
     grid-template-columns: 56px 1fr 56px;
@@ -485,17 +453,11 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    box-shadow: 0 0 22px rgba(24, 224, 121, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 22px rgba(24, 224, 121, 0.55);
     cursor: pointer;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-    transition: transform 0.14s ease;
   }
 
-  .boost-main-btn:active {
-    transform: scale(0.97);
-  }
-
-  /* إشعار Toast */
   .toast {
     position: fixed;
     bottom: 76px;
@@ -512,7 +474,6 @@
     pointer-events: none;
     transition: all 0.22s ease;
     z-index: 999;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
     white-space: nowrap;
   }
 
@@ -520,13 +481,99 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
+
+  .wahsh-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 8, 11, 0.82);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 2000;
+  }
+
+  .wahsh-modal-backdrop.open { display: flex; }
+
+  .wahsh-modal {
+    width: 100%;
+    max-width: 460px;
+    max-height: 78vh;
+    background: linear-gradient(180deg, #0d2026 0%, #071216 100%);
+    border: 1.5px solid #18e079;
+    border-radius: 16px;
+    padding: 14px;
+    color: #ffffff;
+    box-shadow: 0 0 28px rgba(24, 224, 121, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wahsh-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 8px;
+  }
+
+  .wahsh-modal-title { font-size: 15px; font-weight: 900; color: #18e079; }
+
+  .wahsh-modal-close {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: #fff;
+    border-radius: 8px;
+    padding: 2px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .wahsh-modal-body {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .wahsh-item-row {
+    background: rgba(14, 34, 40, 0.85);
+    border: 1px solid rgba(37, 208, 230, 0.28);
+    border-radius: 10px;
+    padding: 9px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .wahsh-item-row.active-srv {
+    border-color: #18e079;
+    box-shadow: inset 0 0 10px rgba(24, 224, 121, 0.16);
+  }
+
+  .wahsh-pill-btn {
+    background: #18e079;
+    color: #05120c;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
 </style>
 </head>
 <body>
 
-  <!-- الهيدر -->
   <header class="header">
-    <button class="menu-btn" onclick="showToast('القائمة الرئيسية')">☰</button>
+    <button class="menu-btn" onclick="openQuickMenu()">☰</button>
 
     <div class="brand-center">
       <div class="hero-logo-wrap">
@@ -538,15 +585,11 @@
               <stop offset="100%" stop-color="#0d8a4c"/>
             </linearGradient>
           </defs>
-          <!-- آذان ورأس الذئب -->
           <path d="M22 14L38 28L60 22L82 28L98 14L91 44L103 58L79 82H41L17 58L29 44L22 14Z"
                 fill="#091d22" stroke="url(#wolfGrad)" stroke-width="3.2" stroke-linejoin="round"/>
-          <!-- تفاصيل الوجه والفرو -->
           <path d="M35 34L48 44L39 54M85 34L72 44L81 54" stroke="#18e079" stroke-width="2" opacity="0.85"/>
-          <!-- العيون المتوهجة -->
           <polygon points="36,45 49,49 38,53" fill="#25d0e6"/>
           <polygon points="84,45 71,49 82,53" fill="#25d0e6"/>
-          <!-- الأنف والفك -->
           <path d="M51 60L60 54L69 60L64 69H56L51 60Z" fill="#18e079"/>
           <path d="M47 71L53 81M73 71L67 81M56 73L58 80M64 73L62 80" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
@@ -562,13 +605,11 @@
         <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
         <circle cx="12" cy="20" r="1.2" fill="#18e079"/>
       </svg>
-      <span>متصل</span>
+      <span id="netStatusText">متصل</span>
     </div>
   </header>
 
-  <!-- القسم العلوي: المنحنى اللحظي + الخادم النشط -->
   <section class="top-grid">
-    <!-- المنحنى اللحظي -->
     <div class="cyber-card">
       <div class="card-title-row">
         <span>المنحنى اللحظي 📈</span>
@@ -577,18 +618,18 @@
 
       <div class="metrics-row">
         <div class="metric-box">
-          <div class="metric-label">⏱ البينغ</div>
+          <div class="metric-label">⬆ سرعة الرفع</div>
           <div class="metric-val-wrap">
-            <span class="metric-val" id="pingVal">12 <small>ms</small></span>
-            <span class="metric-delta" id="pingDelta">▼-2</span>
+            <span class="metric-val" id="uploadSpeedVal">0 Kbps</span>
+            <span class="metric-delta" id="uploadDelta"></span>
           </div>
         </div>
 
         <div class="metric-box">
-          <div class="metric-label">〰 الجيتر</div>
+          <div class="metric-label">⬇ سرعة التنزيل</div>
           <div class="metric-val-wrap">
-            <span class="metric-val" id="jitterVal">1 <small>ms</small></span>
-            <span class="metric-delta" id="jitterDelta">▼-1</span>
+            <span class="metric-val" id="downloadSpeedVal">0 Kbps</span>
+            <span class="metric-delta" id="downloadDelta"></span>
           </div>
         </div>
       </div>
@@ -599,14 +640,13 @@
 
       <div class="chart-footer-row">
         <div class="chart-legend-items">
-          <span><span class="dot-green" style="display:inline-block;margin-left:3px;vertical-align:middle;"></span> البينغ (Ping)</span>
-          <span><span class="dot-cyan" style="display:inline-block;margin-left:3px;vertical-align:middle;"></span> الجيتر (Jitter)</span>
+          <span><span class="dot-green" style="display:inline-block;margin-left:3px;vertical-align:middle;"></span> التنزيل</span>
+          <span><span class="dot-cyan" style="display:inline-block;margin-left:3px;vertical-align:middle;"></span> الرفع</span>
         </div>
         <span>الزمن</span>
       </div>
     </div>
 
-    <!-- الخادم النشط -->
     <div class="cyber-card">
       <div class="card-title-row">
         <span>الخادم النشط</span>
@@ -621,39 +661,14 @@
           <line x1="14" y1="70" x2="126" y2="70" stroke="rgba(37, 208, 230, 0.35)" stroke-width="1.2"/>
           <line x1="30" y1="30" x2="110" y2="110" stroke="rgba(24, 224, 121, 0.25)" stroke-width="1.1"/>
           <line x1="110" y1="30" x2="30" y2="110" stroke="rgba(24, 224, 121, 0.25)" stroke-width="1.1"/>
-
-          <!-- العقد المحيطة -->
           <circle cx="70" cy="14" r="10.5" fill="#0b2228" stroke="#25d0e6" stroke-width="1.5"/>
-          <rect x="65" y="10" width="10" height="2.4" rx="1" fill="#25d0e6"/>
-          <rect x="65" y="13.5" width="10" height="2.4" rx="1" fill="#25d0e6"/>
-          <rect x="65" y="17" width="10" height="2.4" rx="1" fill="#25d0e6"/>
-
           <circle cx="110" cy="30" r="10.5" fill="#0b2228" stroke="#18e079" stroke-width="1.5"/>
-          <circle cx="110" cy="30" r="4" fill="none" stroke="#18e079" stroke-width="1.5"/>
-
           <circle cx="126" cy="70" r="10.5" fill="#0b2228" stroke="#18e079" stroke-width="1.5"/>
-          <rect x="121" y="66" width="10" height="2.4" rx="1" fill="#18e079"/>
-          <rect x="121" y="69.5" width="10" height="2.4" rx="1" fill="#18e079"/>
-          <rect x="121" y="73" width="10" height="2.4" rx="1" fill="#18e079"/>
-
           <circle cx="110" cy="110" r="10.5" fill="#0b2228" stroke="#25d0e6" stroke-width="1.5"/>
-          <path d="M106 112L110 105L114 112Z" fill="#25d0e6"/>
-
           <circle cx="70" cy="126" r="10.5" fill="#0b2228" stroke="#18e079" stroke-width="1.5"/>
-          <circle cx="70" cy="125" r="3" fill="#18e079"/>
-
           <circle cx="30" cy="110" r="10.5" fill="#0b2228" stroke="#25d0e6" stroke-width="1.5"/>
-          <path d="M26 112L30 105L34 112Z" fill="#25d0e6"/>
-
           <circle cx="14" cy="70" r="10.5" fill="#0b2228" stroke="#18e079" stroke-width="1.5"/>
-          <rect x="9" y="66" width="10" height="2.4" rx="1" fill="#18e079"/>
-          <rect x="9" y="69.5" width="10" height="2.4" rx="1" fill="#18e079"/>
-          <rect x="9" y="73" width="10" height="2.4" rx="1" fill="#18e079"/>
-
           <circle cx="30" cy="30" r="10.5" fill="#0b2228" stroke="#25d0e6" stroke-width="1.5"/>
-          <rect x="25" y="27.5" width="10" height="5" rx="2" fill="none" stroke="#25d0e6" stroke-width="1.4"/>
-
-          <!-- الخادم المركزي -->
           <circle cx="70" cy="70" r="21" fill="#0a2729" stroke="#18e079" stroke-width="2.2"/>
           <rect x="60" y="60" width="20" height="4.5" rx="1.2" fill="#18e079"/>
           <rect x="60" y="67.5" width="20" height="4.5" rx="1.2" fill="#18e079"/>
@@ -661,18 +676,17 @@
         </svg>
       </div>
 
-      <button class="optimal-btn" onclick="showToast('المسار المثالي مُفعّل ويعمل بأقصى كفاءة')">
+      <button class="optimal-btn" onclick="openServersModal()">
         <span>✔</span> المسار المثالي مُفعل
       </button>
 
-      <div class="server-info">
-        <div>أقرب خادم: <strong>Frankfurt, DE</strong> 🇩🇪</div>
-        <div>زمن الاستجابة: <span class="ping-highlight" id="serverPing">12 ms</span></div>
+      <div class="server-info" id="serverInfoBox">
+        <div>الخادم: <strong>Cloudflare DNS (1.1.1.1)</strong></div>
+        <div>زمن الاستجابة: <span class="ping-highlight" id="serverPing">--</span></div>
       </div>
     </div>
   </section>
 
-  <!-- المحرك والإعدادات التلقائية -->
   <section class="cyber-card engine-card">
     <div class="card-title-row" style="margin-bottom:4px;">
       <span>⚙️ المحرك والإعدادات التلقائية</span>
@@ -681,7 +695,7 @@
     <div class="engine-controls">
       <div class="toggle-group">
         <label class="switch">
-          <input type="checkbox" checked id="autoSwitch" onchange="toggleAutoSwitch(this)">
+          <input type="checkbox" checked id="autoSwitch" onchange="onAutoSwitchChange(this)">
           <span class="slider"></span>
         </label>
         <div>
@@ -690,29 +704,25 @@
         </div>
       </div>
 
-      <div class="setting-item" onclick="cycleThreshold()">
+      <div class="setting-item" onclick="onThresholdClick()">
         <div class="lbl">🎯 عتبة التحسن</div>
         <div class="val" id="thresholdVal">≥ 10% ⌄</div>
       </div>
 
-      <div class="setting-item" onclick="cycleCooldown()">
+      <div class="setting-item" onclick="onCooldownClick()">
         <div class="lbl">⏱ فترة التهدئة</div>
         <div class="val" id="cooldownVal">30 ث ⌄</div>
       </div>
     </div>
   </section>
 
-  <!-- البطاقات التكتيكية -->
   <div class="section-header">⚡ البطاقات التكتيكية</div>
   <section class="tactical-grid">
-    <div class="tac-card" onclick="showToast('تم تفعيل وضع الأداء العالي للألعاب')">
+    <div class="tac-card" onclick="onGamingSessionClick()">
       <div class="tac-top">
         <div class="tac-icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#25d0e6" stroke-width="2">
-            <rect x="2" y="6" width="20" height="12" rx="6"/>
-            <path d="M6 12h4M8 10v4"/>
-            <circle cx="15.5" cy="11" r="1.1" fill="#18e079"/>
-            <circle cx="17.5" cy="13" r="1.1" fill="#18e079"/>
+            <rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1.1" fill="#18e079"/><circle cx="17.5" cy="13" r="1.1" fill="#18e079"/>
           </svg>
         </div>
         <span class="tac-chevron">›</span>
@@ -721,13 +731,11 @@
       <div class="tac-sub">وضع الأداء العالي</div>
     </div>
 
-    <div class="tac-card" onclick="scanServers()">
+    <div class="tac-card" onclick="openServersModal()">
       <div class="tac-top">
         <div class="tac-icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#18e079" stroke-width="2">
-            <rect x="3" y="4" width="18" height="4.8" rx="1"/>
-            <rect x="3" y="10.2" width="18" height="4.8" rx="1"/>
-            <rect x="3" y="16.4" width="18" height="4.8" rx="1"/>
+            <rect x="3" y="4" width="18" height="4.8" rx="1"/><rect x="3" y="10.2" width="18" height="4.8" rx="1"/><rect x="3" y="16.4" width="18" height="4.8" rx="1"/>
           </svg>
         </div>
         <span class="tac-chevron">›</span>
@@ -736,12 +744,11 @@
       <div class="tac-sub">أفضل مسار متاح</div>
     </div>
 
-    <div class="tac-card" onclick="instantBoost()">
+    <div class="tac-card" onclick="onBoostClick()">
       <div class="tac-top">
         <div class="tac-icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#18e079" stroke-width="2">
-            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
-            <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
           </svg>
         </div>
         <span class="tac-chevron">›</span>
@@ -750,14 +757,11 @@
       <div class="tac-sub">تحسين الاتصال</div>
     </div>
 
-    <div class="tac-card" onclick="showToast('عرض سجل الجلسات والاتصالات')">
+    <div class="tac-card" onclick="openLogsModal()">
       <div class="tac-top">
         <div class="tac-icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#18e079" stroke-width="2">
-            <rect x="4" y="3" width="16" height="18" rx="2"/>
-            <line x1="8" y1="8" x2="16" y2="8"/>
-            <line x1="8" y1="12" x2="16" y2="12"/>
-            <line x1="8" y1="16" x2="12.5" y2="16"/>
+            <rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12.5" y2="16"/>
           </svg>
         </div>
         <span class="tac-chevron">›</span>
@@ -766,13 +770,11 @@
       <div class="tac-sub">تفاصيل كاملة</div>
     </div>
 
-    <div class="tac-card" onclick="showToast('إدارة ملفات تعريف الألعاب')">
+    <div class="tac-card" onclick="openProfilesModal()">
       <div class="tac-top">
         <div class="tac-icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#25d0e6" stroke-width="2">
-            <circle cx="9" cy="7.5" r="3.5"/>
-            <path d="M3.5 20v-1.5a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4V20"/>
-            <circle cx="17.5" cy="10.5" r="2.3"/>
+            <circle cx="9" cy="7.5" r="3.5"/><path d="M3.5 20v-1.5a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4V20"/><circle cx="17.5" cy="10.5" r="2.3"/>
           </svg>
         </div>
         <span class="tac-chevron">›</span>
@@ -781,14 +783,11 @@
       <div class="tac-sub">إعدادات الألعاب</div>
     </div>
 
-    <div class="tac-card" onclick="showToast('تخصيص إعدادات الشبكة و DNS')">
+    <div class="tac-card" onclick="openNetworkModal()">
       <div class="tac-top">
         <div class="tac-icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#25d0e6" stroke-width="2">
-            <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
-            <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
-            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
-            <circle cx="12" cy="20" r="1.2" fill="#25d0e6"/>
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.2" fill="#25d0e6"/>
           </svg>
         </div>
         <span class="tac-chevron">›</span>
@@ -798,19 +797,18 @@
     </div>
   </section>
 
-  <!-- الفوتر -->
   <footer class="footer-bar">
-    <button class="side-action" onclick="showToast('إصدار الوحش 1.0 - محرك تسريع الشبكة')">
+    <button class="side-action" onclick="openInfoModal()">
       <span style="font-size:17px;">ⓘ</span>
       <span>معلومات</span>
     </button>
 
-    <button class="boost-main-btn" onclick="instantBoost()">
-      <span>تشغيل التحسين الفوري</span>
+    <button class="boost-main-btn" onclick="onBoostClick()">
+      <span id="boostBtnLabel">تشغيل التحسين الفوري</span>
       <span style="font-size:13px;">▶</span>
     </button>
 
-    <button class="side-action" onclick="showToast('إحصائيات الاستقرار: 99.4%')">
+    <button class="side-action" onclick="openStatsModal()">
       <span style="font-size:17px;">📊</span>
       <span>إحصائيات</span>
     </button>
@@ -818,13 +816,39 @@
 
   <div id="toast" class="toast"></div>
 
+  <div id="wahshModalBackdrop" class="wahsh-modal-backdrop" onclick="if(event.target===this)closeWahshModal()">
+    <div class="wahsh-modal">
+      <div class="wahsh-modal-header">
+        <div id="wahshModalTitle" class="wahsh-modal-title">نافذة الوحش</div>
+        <button class="wahsh-modal-close" onclick="closeWahshModal()">إغلاق ✕</button>
+      </div>
+      <div id="wahshModalBody" class="wahsh-modal-body"></div>
+    </div>
+  </div>
+
 <script>
   const canvas = document.getElementById('liveChart');
   const ctx = canvas.getContext('2d');
 
-  // بيانات واضحة بمقياس 0 إلى 55 لتظهر تموجات المنحنى بوضوح
-  let pingData = [29, 21, 34, 22, 26, 15, 12, 16, 12];
-  let jitterData = [14, 7, 15, 9, 6, 3, 1, 4, 1];
+  // تهيئة موجات حية تبدأ فورية وتُحدّث بقيم التنزيل والرفع الفعلية
+  let dlMbpsArr = [0, 0, 0, 0, 0, 0, 0, 0];
+  let ulMbpsArr = [0, 0, 0, 0, 0, 0, 0, 0];
+  let lastDlMbps = 0;
+  let lastUlMbps = 0;
+  let latestState = null;
+
+  function formatSpeedUnit(mbps) {
+    if (mbps >= 1000) return (mbps / 1000).toFixed(2) + ' Gbps';
+    if (mbps >= 1) return (mbps >= 100 ? mbps.toFixed(0) : mbps.toFixed(1)) + ' Mbps';
+    const kbps = Math.round(mbps * 1000);
+    return kbps + ' Kbps';
+  }
+
+  function formatAxisShort(mbps) {
+    if (mbps >= 1000) return (mbps / 1000).toFixed(1) + 'G';
+    if (mbps >= 1) return (mbps >= 100 ? mbps.toFixed(0) : mbps.toFixed(1)) + 'M';
+    return Math.round(mbps * 1000) + 'K';
+  }
 
   function resizeCanvas() {
     const rect = canvas.parentElement.getBoundingClientRect();
@@ -832,31 +856,37 @@
     canvas.width = Math.max(1, Math.floor(rect.width * dpr));
     canvas.height = Math.max(1, Math.floor(rect.height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawChart();
+    drawSpeedWaves();
   }
 
-  function drawChart() {
+  function drawSpeedWaves() {
     const w = canvas.parentElement.clientWidth;
     const h = canvas.parentElement.clientHeight;
     if (!w || !h) return;
-
     ctx.clearRect(0, 0, w, h);
 
-    const padLeft = 22;
-    const padRight = 38;
+    const padLeft = 36;
+    const padRight = 46;
     const padTop = 10;
     const padBottom = 10;
     const plotW = Math.max(20, w - padLeft - padRight);
     const plotH = Math.max(20, h - padTop - padBottom);
-    const maxScale = 55;
 
-    const levels = [50, 30, 10];
-    ctx.font = '700 9.5px Cairo, sans-serif';
+    const peak = Math.max(...dlMbpsArr, ...ulMbpsArr);
+    let maxScale;
+    if (peak <= 0.1) maxScale = 0.25;
+    else if (peak <= 0.5) maxScale = 0.5;
+    else if (peak <= 1.0) maxScale = 1.0;
+    else if (peak <= 10.0) maxScale = Math.ceil(peak * 1.25);
+    else maxScale = Math.ceil(peak * 1.2);
+
+    const levels = [maxScale, maxScale / 2, 0];
+    ctx.font = '700 8.5px Cairo, sans-serif';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
 
-    levels.forEach(val => {
-      const y = padTop + plotH - ((val / maxScale) * plotH);
+    levels.forEach(lvl => {
+      const y = padTop + plotH - ((lvl / maxScale) * plotH);
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -865,26 +895,25 @@
       ctx.stroke();
 
       ctx.fillStyle = '#8fa5ad';
-      ctx.fillText(String(val), padLeft - 4, y);
+      ctx.fillText(formatAxisShort(lvl), padLeft - 4, y);
     });
 
-    function drawSeries(data, strokeColor, fillTop, fillBottom) {
-      const stepX = plotW / (data.length - 1);
-      const pts = data.map((v, i) => ({
-        x: padLeft + i * stepX,
-        y: padTop + plotH - ((Math.max(0, Math.min(maxScale, v)) / maxScale) * plotH)
+    function plotWave(arr, color, fillTop, fillBottom, offsetY) {
+      const stepX = plotW / (arr.length - 1);
+      const pts = arr.map((val, idx) => ({
+        x: padLeft + idx * stepX,
+        y: padTop + plotH - ((Math.max(0, Math.min(maxScale, val)) / maxScale) * plotH)
       }));
 
-      // تعبئة متدرجة أسفل المنحنى
       const grad = ctx.createLinearGradient(0, padTop, 0, padTop + plotH);
       grad.addColorStop(0, fillTop);
       grad.addColorStop(1, fillBottom);
 
       ctx.beginPath();
-      pts.forEach((pt, i) => {
-        if (i === 0) ctx.moveTo(pt.x, pt.y);
+      pts.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
         else {
-          const prev = pts[i - 1];
+          const prev = pts[idx - 1];
           const cx = (prev.x + pt.x) / 2;
           ctx.bezierCurveTo(cx, prev.y, cx, pt.y, pt.x, pt.y);
         }
@@ -895,431 +924,122 @@
       ctx.fillStyle = grad;
       ctx.fill();
 
-      // خط المنحنى
       ctx.beginPath();
-      pts.forEach((pt, i) => {
-        if (i === 0) ctx.moveTo(pt.x, pt.y);
+      pts.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
         else {
-          const prev = pts[i - 1];
+          const prev = pts[idx - 1];
           const cx = (prev.x + pt.x) / 2;
           ctx.bezierCurveTo(cx, prev.y, cx, pt.y, pt.x, pt.y);
         }
       });
-      ctx.strokeStyle = strokeColor;
+      ctx.strokeStyle = color;
       ctx.lineWidth = 2.4;
-      ctx.shadowColor = strokeColor;
+      ctx.shadowColor = color;
       ctx.shadowBlur = 7;
       ctx.stroke();
       ctx.shadowBlur = 0;
 
-      // نقطة النهاية وشارة القيمة
       const lastPt = pts[pts.length - 1];
-      const lastVal = data[data.length - 1];
+      const lastVal = arr[arr.length - 1];
 
-      ctx.fillStyle = strokeColor;
+      ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.arc(lastPt.x, lastPt.y, 3.6, 0, Math.PI * 2);
+      ctx.arc(lastPt.x, lastPt.y, 3.5, 0, Math.PI * 2);
       ctx.fill();
 
-      const badgeX = lastPt.x + 5;
-      const badgeY = Math.max(padTop + 7, Math.min(padTop + plotH - 7, lastPt.y));
+      const badgeX = padLeft + plotW + 4;
+      const badgeY = Math.max(padTop + 7, Math.min(padTop + plotH - 7, lastPt.y + offsetY));
 
       ctx.fillStyle = 'rgba(11, 28, 33, 0.96)';
-      ctx.strokeStyle = strokeColor;
+      ctx.strokeStyle = color;
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(badgeX, badgeY - 7.5, 31, 15, 4);
+      ctx.roundRect(badgeX, badgeY - 7.5, 40, 15, 4);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = '700 8.5px Cairo, sans-serif';
+      ctx.font = '700 7.5px Cairo, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(lastVal + ' ms', badgeX + 15.5, badgeY + 0.5);
+      ctx.fillText(formatAxisShort(lastVal), badgeX + 20, badgeY + 0.5);
     }
 
-    drawSeries(pingData, '#18e079', 'rgba(24, 224, 121, 0.24)', 'rgba(24, 224, 121, 0.0)');
-    drawSeries(jitterData, '#25d0e6', 'rgba(37, 208, 230, 0.16)', 'rgba(37, 208, 230, 0.0)');
+    plotWave(dlMbpsArr, '#18e079', 'rgba(24, 224, 121, 0.24)', 'rgba(24, 224, 121, 0.0)', -4);
+    plotWave(ulMbpsArr, '#25d0e6', 'rgba(37, 208, 230, 0.16)', 'rgba(37, 208, 230, 0.0)', 4);
   }
 
-  setInterval(() => {
-    const prevPing = pingData[pingData.length - 1];
-    const prevJitter = jitterData[jitterData.length - 1];
-    const nextPing = Math.max(10, Math.min(28, prevPing + Math.floor(Math.random() * 7) - 3));
-    const nextJitter = Math.max(1, Math.min(8, prevJitter + Math.floor(Math.random() * 5) - 2));
+  window.onNativeStateUpdate = function(jsonStr) {
+    try {
+      const st = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
+      latestState = st;
 
-    pingData.shift();
-    pingData.push(nextPing);
-    jitterData.shift();
-    jitterData.push(nextJitter);
-
-    const diffPing = nextPing - prevPing;
-    const diffJitter = nextJitter - prevJitter;
-
-    document.getElementById('pingVal').innerHTML = `${nextPing} <small>ms</small>`;
-    document.getElementById('jitterVal').innerHTML = `${nextJitter} <small>ms</small>`;
-    document.getElementById('pingDelta').innerText = (diffPing <= 0 ? '▼' : '▲') + diffPing;
-    document.getElementById('jitterDelta').innerText = (diffJitter <= 0 ? '▼' : '▲') + diffJitter;
-    document.getElementById('serverPing').innerText = `${nextPing} ms`;
-
-    drawChart();
-  }, 2000);
-
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.innerText = msg;
-    t.classList.add('show');
-    clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
-  }
-
-  function toggleAutoSwitch(el) {
-    const st = document.getElementById('autoStatus');
-    if (el.checked) {
-      st.innerText = '• يعمل الآن';
-      st.style.color = '#18e079';
-      showToast('تم تفعيل التبديل التلقائي');
-    } else {
-      st.innerText = '• متوقف';
-      st.style.color = '#8ea5ad';
-      showToast('تم إيقاف التبديل التلقائي');
-    }
-  }
-
-  const thresholds = ['≥ 10% ⌄', '≥ 15% ⌄', '≥ 20% ⌄'];
-  let tIdx = 0;
-  function cycleThreshold() {
-    tIdx = (tIdx + 1) % thresholds.length;
-    document.getElementById('thresholdVal').innerText = thresholds[tIdx];
-  }
-
-  const cooldowns = ['30 ث ⌄', '60 ث ⌄', '15 ث ⌄'];
-  let cIdx = 0;
-  function cycleCooldown() {
-    cIdx = (cIdx + 1) % cooldowns.length;
-    document.getElementById('cooldownVal').innerText = cooldowns[cIdx];
-  }
-
-  function scanServers() {
-    showToast('جاري فحص أفضل مسار للخوادم...');
-    setTimeout(() => showToast('تم تثبيت أسرع مسار: Frankfurt, DE (11 ms)'), 1200);
-  }
-
-  function instantBoost() {
-    showToast('⚡ تم تشغيل التحسين الفوري وتقليل زمن الاستجابة!');
-    pingData.shift();
-    pingData.push(11);
-    jitterData.shift();
-    jitterData.push(1);
-
-    document.getElementById('pingVal').innerHTML = `11 <small>ms</small>`;
-    document.getElementById('jitterVal').innerHTML = `1 <small>ms</small>`;
-    document.getElementById('serverPing').innerText = `11 ms`;
-    drawChart();
-  }
-</script>
-</body>
-</html>
-<style>
-  .servers-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(3, 8, 11, 0.84);
-    backdrop-filter: blur(4px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 12px;
-    z-index: 1000;
-  }
-  .servers-modal-backdrop.open {
-    display: flex;
-  }
-  .servers-modal-card {
-    width: 100%;
-    max-width: 440px;
-    max-height: 82vh;
-    background: linear-gradient(180deg, #0d2026 0%, #071216 100%);
-    border: 1.5px solid #18e079;
-    border-radius: 16px;
-    padding: 12px;
-    box-shadow: 0 0 26px rgba(24, 224, 121, 0.25);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .servers-modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding-bottom: 8px;
-  }
-  .servers-modal-title {
-    font-size: 14px;
-    font-weight: 900;
-    color: #18e079;
-  }
-  .servers-modal-close {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #ffffff;
-    border-radius: 8px;
-    padding: 2px 10px;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .servers-modal-list {
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding-left: 2px;
-  }
-  .server-row-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    background: rgba(14, 32, 38, 0.9);
-    border: 1px solid rgba(37, 208, 230, 0.25);
-    border-radius: 10px;
-    padding: 8px 10px;
-    cursor: pointer;
-    transition: border-color 0.15s ease, transform 0.12s ease;
-  }
-  .server-row-item:active {
-    transform: scale(0.98);
-  }
-  .server-row-item.is-active {
-    border-color: #18e079;
-    background: rgba(24, 224, 121, 0.12);
-  }
-  .server-row-main {
-    text-align: right;
-    min-width: 0;
-    flex: 1;
-  }
-  .server-row-name {
-    font-size: 12px;
-    font-weight: 800;
-    color: #ffffff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .server-row-meta {
-    font-size: 10px;
-    color: #96aeb6;
-    direction: ltr;
-    text-align: right;
-    margin-top: 1px;
-  }
-  .server-row-ping {
-    text-align: left;
-    direction: ltr;
-    flex-shrink: 0;
-  }
-  .server-row-ping .ms-val {
-    font-size: 13px;
-    font-weight: 900;
-    color: #18e079;
-  }
-  .server-row-ping .jit-val {
-    font-size: 9.5px;
-    color: #25d0e6;
-  }
-</style>
-
-<div id="serversModal" class="servers-modal-backdrop" onclick="if(event.target===this)closeServersModal()">
-  <div class="servers-modal-card">
-    <div class="servers-modal-header">
-      <span id="serversModalTitle" class="servers-modal-title">🌐 خوادم DNS المرتبة حسب الأسرع</span>
-      <button class="servers-modal-close" onclick="closeServersModal()">إغلاق ✕</button>
-    </div>
-    <div id="serversModalList" class="servers-modal-list"></div>
-  </div>
-</div>
-
-<script>
-  function openServersModal(st) {
-    const data = st || latestNativeState || callBridge('getState');
-    const modal = document.getElementById('serversModal');
-    const list = document.getElementById('serversModalList');
-    const title = document.getElementById('serversModalTitle');
-    if (!modal || !list) return;
-
-    const listArr = (data && Array.isArray(data.servers)) ? data.servers : [];
-    if (title) {
-      title.innerText = `🌐 خوادم DNS (${listArr.length || 22}) — اضغط للاختيار`;
-    }
-
-    if (listArr.length === 0) {
-      list.innerHTML = '<div style="text-align:center;color:#96aeb6;font-size:12px;padding:16px;">جاري تحميل قائمة الخوادم...</div>';
-    } else {
-      list.innerHTML = listArr.map((s, idx) => `
-        <div class="server-row-item ${s.active ? 'is-active' : ''}" onclick="chooseDnsServer('${s.ip}', '${s.name}')">
-          <div class="server-row-main">
-            <div class="server-row-name">${idx + 1}. ${s.name} ${s.active ? '✔' : ''}</div>
-            <div class="server-row-meta">${s.ip} • ${s.region}</div>
-          </div>
-          <div class="server-row-ping">
-            <div class="ms-val">${s.ping} ms</div>
-            <div class="jit-val">jit ${s.jitter} ms</div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    modal.classList.add('open');
-  }
-
-  function closeServersModal() {
-    const modal = document.getElementById('serversModal');
-    if (modal) modal.classList.remove('open');
-  }
-
-  function chooseDnsServer(ip, name) {
-    const res = callBridge('selectServer', ip);
-    closeServersModal();
-    if (res) {
-      showToast(`✔ تم التبديل إلى ${name} (${ip})`);
-    } else {
-      showToast(`✔ تم اختيار ${name} (${ip})`);
-    }
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.tac-card').forEach(card => {
-      const title = card.querySelector('.tac-title')?.innerText?.trim() || '';
-      if (title.includes('فحص الخوادم')) {
-        card.onclick = () => {
-          const st = callBridge('scanServers');
-          openServersModal(st);
-        };
+      const connected = !!st.networkConnected;
+      const transport = st.networkTransport || 'غير متصل';
+      const netStatusEl = document.getElementById('netStatusText');
+      if (netStatusEl) {
+        netStatusEl.innerText = connected ? transport : 'غير متصل';
+        netStatusEl.style.color = connected ? '#18e079' : '#ff6b6b';
       }
-    });
 
-    const radarBtn = document.querySelector('.optimal-btn');
-    if (radarBtn) {
-      radarBtn.onclick = () => openServersModal(latestNativeState);
-    }
-  });
-</script>
+      const dlVal = typeof st.downloadMbps === 'number' ? st.downloadMbps : 0;
+      const ulVal = typeof st.uploadMbps === 'number' ? st.uploadMbps : 0;
 
-<style>
-  .wahsh-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(3, 8, 11, 0.82);
-    backdrop-filter: blur(4px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
-    z-index: 2000;
-  }
-  .wahsh-modal-backdrop.open {
-    display: flex;
-  }
-  .wahsh-modal {
-    width: 100%;
-    max-width: 460px;
-    max-height: 78vh;
-    background: linear-gradient(180deg, #0d2026 0%, #071216 100%);
-    border: 1.5px solid #18e079;
-    border-radius: 16px;
-    padding: 14px;
-    color: #ffffff;
-    box-shadow: 0 0 28px rgba(24, 224, 121, 0.25);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .wahsh-modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-    padding-bottom: 8px;
-  }
-  .wahsh-modal-title {
-    font-size: 15px;
-    font-weight: 900;
-    color: #18e079;
-  }
-  .wahsh-modal-close {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.16);
-    color: #fff;
-    border-radius: 8px;
-    padding: 2px 10px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .wahsh-modal-body {
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font-size: 12px;
-  }
-  .wahsh-item-row {
-    background: rgba(14, 34, 40, 0.85);
-    border: 1px solid rgba(37, 208, 230, 0.28);
-    border-radius: 10px;
-    padding: 9px 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-  }
-  .wahsh-item-row.active-srv {
-    border-color: #18e079;
-    box-shadow: inset 0 0 10px rgba(24, 224, 121, 0.16);
-  }
-  .wahsh-pill-btn {
-    background: #18e079;
-    color: #05120c;
-    border: none;
-    border-radius: 8px;
-    padding: 4px 10px;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-</style>
+      dlMbpsArr.shift();
+      dlMbpsArr.push(dlVal);
+      ulMbpsArr.shift();
+      ulMbpsArr.push(ulVal);
 
-<div id="wahshModalBackdrop" class="wahsh-modal-backdrop" onclick="if(event.target===this)closeWahshModal()">
-  <div class="wahsh-modal">
-    <div class="wahsh-modal-header">
-      <div id="wahshModalTitle" class="wahsh-modal-title">نافذة الوحش</div>
-      <button class="wahsh-modal-close" onclick="closeWahshModal()">إغلاق ✕</button>
-    </div>
-    <div id="wahshModalBody" class="wahsh-modal-body"></div>
-  </div>
-</div>
+      const dlText = st.downloadLabel || formatSpeedUnit(dlVal);
+      const ulText = st.uploadLabel || formatSpeedUnit(ulVal);
 
-<script>
-  let wahshState = window.latestNativeState || null;
+      const dlEl = document.getElementById('downloadSpeedVal');
+      const ulEl = document.getElementById('uploadSpeedVal');
+      if (dlEl) dlEl.innerText = dlText;
+      if (ulEl) ulEl.innerText = ulText;
 
-  function openWahshModal(title, htmlContent) {
-    document.getElementById('wahshModalTitle').innerText = title;
-    document.getElementById('wahshModalBody').innerHTML = htmlContent;
-    document.getElementById('wahshModalBackdrop').classList.add('open');
-  }
+      const diffDl = +(dlVal - lastDlMbps).toFixed(2);
+      const diffUl = +(ulVal - lastUlMbps).toFixed(2);
+      const dlDeltaEl = document.getElementById('downloadDelta');
+      const ulDeltaEl = document.getElementById('uploadDelta');
+      if (dlDeltaEl) dlDeltaEl.innerText = (diffDl >= 0 ? '▲+' : '▼') + formatAxisShort(Math.abs(diffDl));
+      if (ulDeltaEl) ulDeltaEl.innerText = (diffUl >= 0 ? '▲+' : '▼') + formatAxisShort(Math.abs(diffUl));
 
-  function closeWahshModal() {
-    document.getElementById('wahshModalBackdrop').classList.remove('open');
-  }
+      lastDlMbps = dlVal;
+      lastUlMbps = ulVal;
+
+      const srvInfoBox = document.getElementById('serverInfoBox');
+      if (srvInfoBox) {
+        const pingTxt = (typeof st.ping === 'number') ? `${st.ping} ms` : (connected ? 'فحص...' : 'غير متصل');
+        srvInfoBox.innerHTML =
+          `<div>الخادم: <strong>${st.serverName || 'Cloudflare DNS (1.1.1.1)'}</strong></div>` +
+          `<div>${transport} • DNS: <span class="ping-highlight" id="serverPing">${pingTxt}</span></div>`;
+      }
+
+      const autoChk = document.getElementById('autoSwitch');
+      const autoSt = document.getElementById('autoStatus');
+      if (autoChk && typeof st.autoSwitch === 'boolean') autoChk.checked = st.autoSwitch;
+      if (autoSt) {
+        autoSt.innerText = st.autoSwitch ? '• يعمل الآن' : '• متوقف';
+        autoSt.style.color = st.autoSwitch ? '#18e079' : '#8ea5ad';
+      }
+
+      const thrEl = document.getElementById('thresholdVal');
+      if (thrEl && st.threshold) thrEl.innerText = `≥ ${st.threshold}% ⌄`;
+
+      const cdEl = document.getElementById('cooldownVal');
+      if (cdEl && st.cooldown) cdEl.innerText = `${st.cooldown} ث ⌄`;
+
+      drawSpeedWaves();
+
+      const backdrop = document.getElementById('wahshModalBackdrop');
+      const titleEl = document.getElementById('wahshModalTitle');
+      if (backdrop && backdrop.classList.contains('open') && titleEl && titleEl.innerText.includes('خوادم DNS')) {
+        renderServersModalContent(st);
+      }
+    } catch (e) {}
+  };
 
   function bridgeCall(fnName, ...args) {
     try {
@@ -1334,499 +1054,153 @@
     return null;
   }
 
-  const prevStateHandler = window.onNativeStateUpdate;
-  window.onNativeStateUpdate = function(jsonStr) {
-    if (prevStateHandler) prevStateHandler(jsonStr);
-    try {
-      const st = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
-      wahshState = st;
-      window.latestNativeState = st;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.innerText = msg;
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
 
-      const srvInfo = document.querySelector('.server-info');
-      if (srvInfo && st.serverName) {
-        srvInfo.innerHTML =
-          `<div>أقرب خادم: <strong>${st.serverName}</strong></div>` +
-          `<div>زمن الاستجابة (${st.serverCount || 22} خادم): <span class="ping-highlight" id="serverPing">${st.ping} ms</span></div>`;
-      }
+  function openWahshModal(title, htmlContent) {
+    document.getElementById('wahshModalTitle').innerText = title;
+    document.getElementById('wahshModalBody').innerHTML = htmlContent;
+    document.getElementById('wahshModalBackdrop').classList.add('open');
+  }
 
-      const boostBtn = document.querySelector('.boost-main-btn span');
-      if (boostBtn && typeof st.running === 'boolean') {
-        boostBtn.innerText = st.running ? 'تشغيل التحسين الفوري' : 'إعادة تشغيل المحرك';
-      }
-    } catch (e) {}
-  };
+  function closeWahshModal() {
+    document.getElementById('wahshModalBackdrop').classList.remove('open');
+  }
 
-  // 1. مفتاح التبديل التلقائي (Auto-Switch)
-  window.toggleAutoSwitch = function(el) {
-    const enabled = !!el.checked;
-    const st = bridgeCall('setAutoSwitch', enabled);
-    const statusEl = document.getElementById('autoStatus');
-    if (statusEl) {
-      statusEl.innerText = enabled ? '• يعمل الآن' : '• متوقف';
-      statusEl.style.color = enabled ? '#18e079' : '#8ea5ad';
-    }
-    showToast(enabled
-      ? `التبديل التلقائي مفعّل (عتبة ≥ ${st?.threshold || 10}%، تهدئة ${st?.cooldown || 30} ث)`
-      : 'التبديل التلقائي متوقف (مراقبة وعرض فقط)');
-  };
+  function onAutoSwitchChange(el) {
+    const st = bridgeCall('setAutoSwitch', !!el.checked);
+    showToast(st && st.autoSwitch ? 'تم تفعيل التبديل التلقائي' : 'تم إيقاف التبديل التلقائي');
+  }
 
-  // 2. عتبة التحسن
-  const thrValues = [10, 15, 20];
-  let thrIndex = 0;
-  window.cycleThreshold = function() {
-    thrIndex = (thrIndex + 1) % thrValues.length;
-    const val = thrValues[thrIndex];
-    const st = bridgeCall('setThreshold', val);
-    const el = document.getElementById('thresholdVal');
-    if (el) el.innerText = `≥ ${st?.threshold || val}% ⌄`;
-    showToast(`تم ضبط عتبة التحسن على ≥ ${st?.threshold || val}%`);
-  };
+  const thrList = [10, 15, 20];
+  let thrIdx = 0;
+  function onThresholdClick() {
+    thrIdx = (thrIdx + 1) % thrList.length;
+    const st = bridgeCall('setThreshold', thrList[thrIdx]);
+    showToast(`عتبة التحسن: ≥ ${st?.threshold || thrList[thrIdx]}%`);
+  }
 
-  // 3. فترة التهدئة (Cooldown)
-  const cdValues = [30, 60, 15];
-  let cdIndex = 0;
-  window.cycleCooldown = function() {
-    cdIndex = (cdIndex + 1) % cdValues.length;
-    const val = cdValues[cdIndex];
-    const st = bridgeCall('setCooldown', val);
-    const el = document.getElementById('cooldownVal');
-    if (el) el.innerText = `${st?.cooldown || val} ث ⌄`;
-    showToast(`تم ضبط فترة التهدئة على ${st?.cooldown || val} ثانية`);
-  };
+  const cdList = [30, 60, 15];
+  let cdIdx = 0;
+  function onCooldownClick() {
+    cdIdx = (cdIdx + 1) % cdList.length;
+    const st = bridgeCall('setCooldown', cdList[cdIdx]);
+    showToast(`فترة التهدئة: ${st?.cooldown || cdList[cdIdx]} ث`);
+  }
 
-  // 4. فحص الخوادم وعرض القائمة الكاملة
-  window.scanServers = function() {
-    showToast('جاري اختبار خوادم DNS واختيار الأسرع...');
-    const st = bridgeCall('scanServers') || wahshState;
+  function onBoostClick() {
+    const st = bridgeCall('instantBoost') || latestState;
+    showToast(st ? `⚡ المسار النشط: ${st.serverName}` : '⚡ تم تشغيل التحسين الفوري');
+  }
+
+  function onGamingSessionClick() {
+    const st = bridgeCall('toggleGamingMode');
+    showToast(st && st.gamingMode ? '🎮 وضع جلسة اللعب مفعّل' : 'تم إيقاف وضع جلسة اللعب');
+  }
+
+  function renderServersModalContent(st) {
     const list = (st && Array.isArray(st.servers)) ? st.servers : [];
     if (!list.length) {
-      openWahshModal('فحص الخوادم', '<div>جاري جمع قراءات الخوادم من المحرك...</div>');
+      openWahshModal('خوادم DNS', '<div>لا توجد بيانات خوادم متاحة حالياً.</div>');
       return;
     }
-    const rows = list.map(s => `
-      <div class="wahsh-item-row ${s.active ? 'active-srv' : ''}" onclick="selectManualServer('${s.ip}')">
-        <div>
-          <div style="font-weight:800;color:#fff;">${s.active ? '✔ ' : ''}${s.name} <span style="color:#25d0e6;">(${s.ip})</span></div>
-          <div style="color:#9cb4bc;font-size:10.5px;">${s.region} • ${s.category || 'DNS'} • جيتر ${s.jitter} ms</div>
+    const rows = list.map(s => {
+      const pingTxt = (typeof s.ping === 'number') ? `${s.ping} ms` : (s.status || 'غير متاح');
+      const jitterTxt = (typeof s.jitter === 'number') ? `${s.jitter} ms` : '--';
+      return `
+        <div class="wahsh-item-row ${s.active ? 'active-srv' : ''}" onclick="onSelectServer('${s.ip}')">
+          <div>
+            <div style="font-weight:800;color:#fff;">${s.active ? '✔ ' : ''}${s.name} <span style="color:#25d0e6;">(${s.ip})</span></div>
+            <div style="color:#9cb4bc;font-size:10.5px;">${s.region} • ${s.category} • جيتر ${jitterTxt}</div>
+          </div>
+          <button class="wahsh-pill-btn">${pingTxt}</button>
         </div>
-        <button class="wahsh-pill-btn">${s.ping} ms</button>
-      </div>
-    `).join('');
-    openWahshModal(`نتائج فحص الخوادم (${list.length} خادم)`, rows);
-  };
+      `;
+    }).join('');
+    openWahshModal(`خوادم DNS الحية (${list.length})`, rows);
+  }
 
-  window.selectManualServer = function(ip) {
+  function openServersModal() {
+    const st = bridgeCall('scanServers') || latestState;
+    renderServersModalContent(st);
+  }
+
+  function onSelectServer(ip) {
     const st = bridgeCall('selectServer', ip);
     closeWahshModal();
-    if (st) {
-      showToast(`تم تثبيت الخادم: ${st.serverName}`);
+    if (st) showToast(`تم تحديد الخادم: ${st.serverName}`);
+  }
+
+  function openLogsModal() {
+    const st = latestState || bridgeCall('getState');
+    const logs = (st && Array.isArray(st.logs)) ? st.logs : [];
+    if (!logs.length) {
+      openWahshModal('سجل العمليات', '<div>لا توجد سجلات بعد.</div>');
+      return;
     }
-  };
+    const html = logs.map(l => `
+      <div class="wahsh-item-row" style="cursor:default;">
+        <div>
+          <div style="font-weight:800;color:#18e079;">[${l.time}] ${l.from} ← ${l.to}</div>
+          <div style="color:#d5e6eb;font-size:11px;margin-top:2px;">${l.reason}</div>
+        </div>
+      </div>
+    `).join('');
+    openWahshModal(`سجل العمليات (${logs.length})`, html);
+  }
 
-  // 5. زر التحسين الفوري / التسريع
-  window.instantBoost = function() {
-    const st = bridgeCall('instantBoost') || wahshState;
-    if (st) {
-      showToast(`⚡ تم التحسين: ${st.serverName} (${st.ping} ms | جيتر ${st.jitter} ms)`);
-    } else {
-      showToast('⚡ تم تشغيل التحسين الفوري');
-    }
-  };
+  function openProfilesModal() {
+    const st = latestState || bridgeCall('getState');
+    openWahshModal('إدارة الملفات التعريف', `
+      <div style="color:#9cb4bc;">الملف النشط: <b style="color:#18e079;">${st?.profile || 'الوضع التنافسي العام'}</b></div>
+      <div class="wahsh-item-row" onclick="const r=bridgeCall('cycleProfile'); closeWahshModal(); showToast('الملف النشط: '+(r?.profile||''));">
+        <div><b>تبديل ملف التعريف التالي</b><div style="color:#9cb4bc;font-size:10.5px;">تطبيق إعدادات اللعب والعتبة والتهدئة</div></div>
+        <span class="wahsh-pill-btn">تطبيق</span>
+      </div>
+    `);
+  }
 
-  // 6. ربط بقية الأزرار والبطاقات التكتيكية
-  document.addEventListener('DOMContentLoaded', () => {
-    const menuBtn = document.querySelector('.menu-btn');
-    if (menuBtn) {
-      menuBtn.onclick = () => {
-        openWahshModal('قائمة التحكم السريع', `
-          <div class="wahsh-item-row" onclick="closeWahshModal(); instantBoost();">
-            <div><b>تشغيل التحسين الفوري</b><div style="color:#9cb4bc;font-size:10.5px;">اختيار أسرع خادم وتفعيل التوجيه</div></div>
-            <span class="wahsh-pill-btn">تشغيل</span>
-          </div>
-          <div class="wahsh-item-row" onclick="closeWahshModal(); scanServers();">
-            <div><b>فحص جميع الخوادم</b><div style="color:#9cb4bc;font-size:10.5px;">عرض ومقارنة زمن الاستجابة والجيتر</div></div>
-            <span class="wahsh-pill-btn">فحص</span>
-          </div>
-          <div class="wahsh-item-row" onclick="const s=bridgeCall('toggleEngine'); closeWahshModal(); showToast(s?.running?'تم تشغيل المحرك':'تم إيقاف المحرك');">
-            <div><b>حالة محرك الخلفية</b><div style="color:#9cb4bc;font-size:10.5px;">تشغيل أو إيقاف الفحص الدوري</div></div>
-            <span class="wahsh-pill-btn">${wahshState?.running !== false ? 'إيقاف' : 'تشغيل'}</span>
-          </div>
-        `);
-      };
-    }
+  function openNetworkModal() {
+    const st = latestState || bridgeCall('getState');
+    openWahshModal('إعدادات الشبكة', `
+      <div class="wahsh-item-row" style="cursor:default;"><div><b>نوع الشبكة:</b></div><span class="wahsh-pill-btn">${st?.networkTransport || 'غير متصل'}</span></div>
+      <div class="wahsh-item-row" style="cursor:default;"><div><b>سرعة التنزيل:</b></div><span class="wahsh-pill-btn">${st?.downloadLabel || '0 Kbps'}</span></div>
+      <div class="wahsh-item-row" style="cursor:default;"><div><b>سرعة الرفع:</b></div><span class="wahsh-pill-btn">${st?.uploadLabel || '0 Kbps'}</span></div>
+    `);
+  }
 
-    document.querySelectorAll('.tac-card').forEach(card => {
-      const title = card.querySelector('.tac-title')?.innerText?.trim() || '';
+  function openStatsModal() {
+    const st = latestState || bridgeCall('getState');
+    openWahshModal('إحصائيات الأداء', `
+      <div class="wahsh-item-row" style="cursor:default;"><div><b>متوسط بينغ DNS:</b></div><span class="wahsh-pill-btn">${st?.avgPing ? st.avgPing + ' ms' : '--'}</span></div>
+      <div class="wahsh-item-row" style="cursor:default;"><div><b>متوسط الجيتر:</b></div><span class="wahsh-pill-btn">${st?.avgJitter ? st.avgJitter + ' ms' : '--'}</span></div>
+      <div class="wahsh-item-row" style="cursor:default;"><div><b>عدد العينات:</b></div><span class="wahsh-pill-btn">${st?.samples || 0}</span></div>
+    `);
+  }
 
-      if (title.includes('بدء جلسة لعب')) {
-        card.onclick = () => {
-          const st = bridgeCall('toggleGamingMode');
-          const active = !!st?.gamingMode;
-          showToast(active
-            ? '🎮 وضع جلسة اللعب مفعّل: فحص كل 2 ثانية وأداء عالٍ'
-            : 'تم إيقاف وضع جلسة اللعب والعودة للوضع القياسي');
-        };
-      } else if (title.includes('فحص الخوادم')) {
-        card.onclick = () => window.scanServers();
-      } else if (title.includes('التسريع')) {
-        card.onclick = () => window.instantBoost();
-      } else if (title.includes('عرض السجل')) {
-        card.onclick = () => {
-          const st = wahshState || bridgeCall('getState');
-          const logs = (st && Array.isArray(st.logs)) ? st.logs : [];
-          if (!logs.length) {
-            openWahshModal('سجل التبديل والعمليات', '<div>لا توجد عمليات مسجلة بعد.</div>');
-            return;
-          }
-          const html = logs.map(l => `
-            <div class="wahsh-item-row" style="cursor:default;">
-              <div>
-                <div style="font-weight:800;color:#18e079;">[${l.time}] ${l.from} ← ${l.to}</div>
-                <div style="color:#d5e6eb;font-size:11px;margin-top:2px;">السبب: ${l.reason}</div>
-              </div>
-            </div>
-          `).join('');
-          openWahshModal(`سجل العمليات (${logs.length})`, html);
-        };
-      } else if (title.includes('الملفات التعريف')) {
-        card.onclick = () => {
-          const st = wahshState || bridgeCall('getState');
-          const current = st?.profile || 'الوضع التنافسي العام';
-          openWahshModal('إدارة ملفات التعريف', `
-            <div style="color:#9cb4bc;margin-bottom:4px;">الملف النشط حالياً: <b style="color:#18e079;">${current}</b></div>
-            <div class="wahsh-item-row" onclick="const r=bridgeCall('cycleProfile'); closeWahshModal(); showToast('الملف النشط: '+(r?.profile||''));">
-              <div><b>التبديل إلى ملف اللعب التالي</b><div style="color:#9cb4bc;font-size:10.5px;">تطبيق إعدادات العتبة والتهدئة ووضع اللعب تلقائياً</div></div>
-              <span class="wahsh-pill-btn">تطبيق</span>
-            </div>
-          `);
-        };
-      } else if (title.includes('إعدادات الشبكة')) {
-        card.onclick = () => {
-          const st = wahshState || bridgeCall('getState');
-          openWahshModal('إعدادات الشبكة والتوجيه', `
-            <div class="wahsh-item-row" style="cursor:default;">
-              <div><b>الخادم النشط:</b> ${st?.serverName || 'Cloudflare Primary (1.1.1.1)'}</div>
-              <span class="wahsh-pill-btn">${st?.ping || 12} ms</span>
-            </div>
-            <div class="wahsh-item-row" style="cursor:default;">
-              <div><b>التبديل التلقائي:</b> ${st?.autoSwitch ? 'مفعّل' : 'متوقف'} • <b>العتبة:</b> ≥ ${st?.threshold || 10}%</div>
-            </div>
-            <div class="wahsh-item-row" style="cursor:default;">
-              <div><b>فترة التهدئة:</b> ${st?.cooldown || 30} ثانية • <b>التوجيه:</b> VpnService محلي</div>
-            </div>
-          `);
-        };
-      }
-    });
+  function openInfoModal() {
+    openWahshModal('عن تطبيق الوحش', `
+      <div style="line-height:1.7;color:#d5e6eb;">
+        <b>الوحش</b> يراقب سرعة الرفع والتنزيل الحقيقية للشبكة في المنحنى اللحظي ويفحص خوادم DNS فعلياً لاختيار المسار الأسرع تلقائياً.
+      </div>
+    `);
+  }
 
-    document.querySelectorAll('.footer-bar .side-action').forEach(btn => {
-      const lbl = btn.innerText || '';
-      if (lbl.includes('إحصائيات')) {
-        btn.onclick = () => {
-          const st = wahshState || bridgeCall('getState');
-          openWahshModal('إحصائيات الأداء والاستقرار', `
-            <div class="wahsh-item-row" style="cursor:default;"><div><b>متوسط البينغ:</b></div><span class="wahsh-pill-btn">${st?.avgPing || st?.ping || 12} ms</span></div>
-            <div class="wahsh-item-row" style="cursor:default;"><div><b>متوسط الجيتر:</b></div><span class="wahsh-pill-btn">${st?.avgJitter || st?.jitter || 1} ms</span></div>
-            <div class="wahsh-item-row" style="cursor:default;"><div><b>إجمالي العينات المقاسة:</b></div><span class="wahsh-pill-btn">${st?.samples || 0}</span></div>
-            <div class="wahsh-item-row" style="cursor:default;"><div><b>عدد الخوادم المراقبة:</b></div><span class="wahsh-pill-btn">${st?.serverCount || 22}</span></div>
-          `);
-        };
-      } else if (lbl.includes('معلومات')) {
-        btn.onclick = () => {
-          openWahshModal('عن تطبيق الوحش', `
-            <div style="line-height:1.7;color:#d5e6eb;">
-              <b>الوحش</b> هو مدير ومبدّل تلقائي ذكي لخوادم DNS مخصص للألعاب، يراقب زمن الاستجابة (Ping) وتذبذبه (Jitter) ويختار المسار الأسرع تلقائياً عبر عتبة التحسن وفترة التهدئة مع توجيه محلي عبر VpnService.
-            </div>
-          `);
-        };
-      }
-    });
-  });
+  function openQuickMenu() {
+    openWahshModal('القائمة السريعة', `
+      <div class="wahsh-item-row" onclick="closeWahshModal(); onBoostClick();"><div><b>تشغيل التحسين الفوري</b></div><span class="wahsh-pill-btn">تشغيل</span></div>
+      <div class="wahsh-item-row" onclick="closeWahshModal(); openServersModal();"><div><b>فحص جميع الخوادم</b></div><span class="wahsh-pill-btn">فحص</span></div>
+      <div class="wahsh-item-row" onclick="const s=bridgeCall('toggleEngine'); closeWahshModal(); showToast(s?.running?'تم تشغيل المحرك':'تم إيقاف المحرك');"><div><b>حالة المحرك</b></div><span class="wahsh-pill-btn">${latestState?.running !== false ? 'إيقاف' : 'تشغيل'}</span></div>
+    `);
+  }
+
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
 </script>
-
-<script>
-  (function() {
-    // إيقاف أي محاكاة عشوائية قديمة إن وجدت
-    if (window._simInterval) clearInterval(window._simInterval);
-
-    let realPingHistory = [];
-    let realJitterHistory = [];
-
-    function pushRealPoint(pingVal, jitterVal) {
-      if (typeof pingVal === 'number' && !isNaN(pingVal)) {
-        realPingHistory.push(pingVal);
-        if (realPingHistory.length > 10) realPingHistory.shift();
-      }
-      if (typeof jitterVal === 'number' && !isNaN(jitterVal)) {
-        realJitterHistory.push(jitterVal);
-        if (realJitterHistory.length > 10) realJitterHistory.shift();
-      }
-      if (typeof pingData !== 'undefined' && realPingHistory.length > 0) {
-        pingData = realPingHistory.slice();
-      }
-      if (typeof jitterData !== 'undefined' && realJitterHistory.length > 0) {
-        jitterData = realJitterHistory.slice();
-      }
-    }
-
-    function renderServersList(st) {
-      const list = (st && Array.isArray(st.servers)) ? st.servers : [];
-      if (!list.length) {
-        openWahshModal('خوادم DNS', '<div>لا توجد بيانات خوادم متاحة حالياً.</div>');
-        return;
-      }
-      const rows = list.map(s => {
-        const pingLabel = (typeof s.ping === 'number') ? `${s.ping} ms` : (s.status || 'غير متاح');
-        const jitterLabel = (typeof s.jitter === 'number') ? `${s.jitter} ms` : '--';
-        return `
-          <div class="wahsh-item-row ${s.active ? 'active-srv' : ''}" onclick="selectManualServer('${s.ip}')">
-            <div>
-              <div style="font-weight:800;color:#fff;">${s.active ? '✔ ' : ''}${s.name} <span style="color:#25d0e6;">(${s.ip})</span></div>
-              <div style="color:#9cb4bc;font-size:10.5px;">${s.region} • ${s.category} • جيتر ${jitterLabel} • ${s.status || ''}</div>
-            </div>
-            <button class="wahsh-pill-btn">${pingLabel}</button>
-          </div>
-        `;
-      }).join('');
-      openWahshModal(`خوادم DNS الحية (${list.length})`, rows);
-    }
-
-    window.scanServers = function() {
-      const st = bridgeCall('scanServers') || window.latestNativeState;
-      if (st) renderServersList(st);
-      else openWahshModal('خوادم DNS', '<div>جاري قراءة حالة الشبكة والخوادم...</div>');
-    };
-
-    window.onNativeStateUpdate = function(jsonStr) {
-      try {
-        const st = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
-        window.latestNativeState = st;
-        wahshState = st;
-
-        const connected = !!st.networkConnected;
-        const transport = st.networkTransport || 'غير متصل';
-
-        const badgeSpan = document.querySelector('.status-badge span');
-        if (badgeSpan) {
-          badgeSpan.innerText = connected ? transport : 'غير متصل';
-          badgeSpan.style.color = connected ? '#18e079' : '#ff6b6b';
-        }
-
-        const pingEl = document.getElementById('pingVal');
-        const jitterEl = document.getElementById('jitterVal');
-        const pDeltaEl = document.getElementById('pingDelta');
-        const jDeltaEl = document.getElementById('jitterDelta');
-        const srvPingEl = document.getElementById('serverPing');
-
-        const hasPing = typeof st.ping === 'number';
-        const hasJitter = typeof st.jitter === 'number';
-
-        if (pingEl) {
-          pingEl.innerHTML = hasPing ? `${st.ping} <small>ms</small>` : `-- <small>ms</small>`;
-        }
-        if (jitterEl) {
-          jitterEl.innerHTML = hasJitter ? `${st.jitter} <small>ms</small>` : `-- <small>ms</small>`;
-        }
-        if (pDeltaEl) pDeltaEl.innerText = hasPing ? 'حي' : '';
-        if (jDeltaEl) jDeltaEl.innerText = hasJitter ? 'حي' : '';
-
-        const srvInfo = document.querySelector('.server-info');
-        if (srvInfo) {
-          srvInfo.innerHTML =
-            `<div>الخادم: <strong>${st.serverName || '--'}</strong></div>` +
-            `<div>الشبكة (${transport}): <span class="ping-highlight" id="serverPing">${hasPing ? st.ping + ' ms' : (connected ? 'فحص...' : 'غير متصل')}</span></div>`;
-        }
-
-        if (hasPing || hasJitter) {
-          pushRealPoint(hasPing ? st.ping : null, hasJitter ? st.jitter : null);
-          if (typeof drawChart === 'function') drawChart();
-        }
-
-        const autoChk = document.getElementById('autoSwitch');
-        const autoSt = document.getElementById('autoStatus');
-        if (autoChk && typeof st.autoSwitch === 'boolean') autoChk.checked = st.autoSwitch;
-        if (autoSt) {
-          autoSt.innerText = st.autoSwitch ? '• يعمل الآن' : '• متوقف';
-          autoSt.style.color = st.autoSwitch ? '#18e079' : '#8ea5ad';
-        }
-
-        const thrEl = document.getElementById('thresholdVal');
-        if (thrEl && st.threshold) thrEl.innerText = `≥ ${st.threshold}% ⌄`;
-
-        const cdEl = document.getElementById('cooldownVal');
-        if (cdEl && st.cooldown) cdEl.innerText = `${st.cooldown} ث ⌄`;
-
-        const backdrop = document.getElementById('wahshModalBackdrop');
-        const titleEl = document.getElementById('wahshModalTitle');
-        if (backdrop && backdrop.classList.contains('open') && titleEl && titleEl.innerText.includes('خوادم DNS')) {
-          renderServersList(st);
-        }
-      } catch (e) {}
-    };
-  })();
-</script>
-
-<script>
-  (function() {
-    let dlSeries = [];
-    let ulSeries = [];
-    let dlTexts = [];
-    let ulTexts = [];
-
-    function formatValAdaptive(mbps) {
-      if (mbps >= 1000) return (mbps / 1000).toFixed(2) + 'G';
-      if (mbps >= 1) return (mbps >= 100 ? mbps.toFixed(0) : mbps.toFixed(1)) + 'M';
-      const kbps = Math.round(mbps * 1000);
-      return kbps + 'K';
-    }
-
-    if (typeof window.drawChart === 'function') {
-      window.drawChart = function() {
-        const canvas = document.getElementById('liveChart');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        const w = canvas.parentElement.clientWidth;
-        const h = canvas.parentElement.clientHeight;
-        if (!w || !h) return;
-
-        ctx.clearRect(0, 0, w, h);
-
-        const dlArr = dlSeries.length ? dlSeries : [0];
-        const ulArr = ulSeries.length ? ulSeries : [0];
-
-        const padLeft = 34;
-        const padRight = 48;
-        const padTop = 10;
-        const padBottom = 10;
-        const plotW = Math.max(20, w - padLeft - padRight);
-        const plotH = Math.max(20, h - padTop - padBottom);
-
-        // مقياس يتكيف حسب سرعة الشبكة الحالية (يدعم السرعات المنخفضة بالـ Kbps والعالية بالـ Mbps)
-        const peakMbps = Math.max(...dlArr, ...ulArr);
-        let maxScaleMbps;
-        if (peakMbps <= 0.2) maxScaleMbps = 0.5;
-        else if (peakMbps <= 1.0) maxScaleMbps = 1.0;
-        else if (peakMbps <= 10.0) maxScaleMbps = Math.ceil(peakMbps * 1.25);
-        else maxScaleMbps = Math.ceil(peakMbps * 1.2);
-
-        const levels = [maxScaleMbps, maxScaleMbps / 2, 0];
-        ctx.font = '700 8.5px Cairo, sans-serif';
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'middle';
-
-        levels.forEach(val => {
-          const y = padTop + plotH - ((val / maxScaleMbps) * plotH);
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(padLeft, y);
-          ctx.lineTo(w - padRight, y);
-          ctx.stroke();
-
-          ctx.fillStyle = '#8fa5ad';
-          ctx.fillText(formatValAdaptive(val), padLeft - 3, y);
-        });
-
-        function drawWave(series, labelsArr, strokeColor, fillTop, fillBottom, badgeOffsetY) {
-          const count = series.length;
-          const stepX = count > 1 ? (plotW / (count - 1)) : 0;
-          const pts = series.map((v, i) => ({
-            x: count > 1 ? (padLeft + i * stepX) : (padLeft + plotW),
-            y: padTop + plotH - ((Math.max(0, Math.min(maxScaleMbps, v)) / maxScaleMbps) * plotH)
-          }));
-
-          if (pts.length > 1) {
-            const grad = ctx.createLinearGradient(0, padTop, 0, padTop + plotH);
-            grad.addColorStop(0, fillTop);
-            grad.addColorStop(1, fillBottom);
-
-            ctx.beginPath();
-            pts.forEach((pt, i) => {
-              if (i === 0) ctx.moveTo(pt.x, pt.y);
-              else {
-                const prev = pts[i - 1];
-                const cx = (prev.x + pt.x) / 2;
-                ctx.bezierCurveTo(cx, prev.y, cx, pt.y, pt.x, pt.y);
-              }
-            });
-            ctx.lineTo(pts[pts.length - 1].x, padTop + plotH);
-            ctx.lineTo(pts[0].x, padTop + plotH);
-            ctx.closePath();
-            ctx.fillStyle = grad;
-            ctx.fill();
-
-            ctx.beginPath();
-            pts.forEach((pt, i) => {
-              if (i === 0) ctx.moveTo(pt.x, pt.y);
-              else {
-                const prev = pts[i - 1];
-                const cx = (prev.x + pt.x) / 2;
-                ctx.bezierCurveTo(cx, prev.y, cx, pt.y, pt.x, pt.y);
-              }
-            });
-            ctx.strokeStyle = strokeColor;
-            ctx.lineWidth = 2.4;
-            ctx.shadowColor = strokeColor;
-            ctx.shadowBlur = 7;
-            ctx.stroke();
-            ctx.shadowBlur = 0;
-          }
-
-          const lastPt = pts[pts.length - 1];
-          const lastText = labelsArr.length ? labelsArr[labelsArr.length - 1] : formatValAdaptive(series[series.length - 1]);
-
-          ctx.fillStyle = strokeColor;
-          ctx.beginPath();
-          ctx.arc(lastPt.x, lastPt.y, 3.5, 0, Math.PI * 2);
-          ctx.fill();
-
-          const badgeX = padLeft + plotW + 4;
-          const badgeY = Math.max(padTop + 7, Math.min(padTop + plotH - 7, lastPt.y + badgeOffsetY));
-
-          ctx.fillStyle = 'rgba(11, 28, 33, 0.96)';
-          ctx.strokeStyle = strokeColor;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.roundRect(badgeX, badgeY - 7.5, 42, 15, 4);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '700 7.5px Cairo, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(lastText, badgeX + 21, badgeY + 0.5);
-        }
-
-        drawWave(dlArr, dlTexts, '#18e079', 'rgba(24, 224, 121, 0.24)', 'rgba(24, 224, 121, 0.0)', -4);
-        drawWave(ulArr, ulTexts, '#25d0e6', 'rgba(37, 208, 230, 0.16)', 'rgba(37, 208, 230, 0.0)', 4);
-      };
-    }
-
-    const prevHandler = window.onNativeStateUpdate;
-    window.onNativeStateUpdate = function(jsonStr) {
-      if (prevHandler) prevHandler(jsonStr);
-      try {
-        const st = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
-        const ulMbps = typeof st.uploadMbps === 'number' ? st.uploadMbps : 0;
-        const dlMbps = typeof st.downloadMbps === 'number' ? st.downloadMbps : 0;
-        const ulLbl = st.uploadLabel || formatValAdaptive(ulMbps);
-        const dlLbl = st.downloadLabel || formatValAdaptive(dlMbps);
-
-        ulSeries.push(ulMbps);
-        if (ulSeries.length > 10) ulSeries.shift();
-        dlSeries.push(dlMbps);
-        if (dlSeries.length > 10) dlSeries.shift();
-
-        ulTexts.push(ulLbl);
-        if (ulTexts.length > 10) ulTexts.shift();
-        dlTexts.push(dlLbl);
-        if (dlTexts.length > 10) dlTexts.shift();
-
-        if (typeof window.drawChart === 'function') {
-          window.drawChart();
-        }
-      } catch (e) {}
-    };
-  })();
-</script>
+</body>
+</html>
