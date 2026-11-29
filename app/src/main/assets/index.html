@@ -1211,3 +1211,335 @@
     }
   });
 </script>
+
+<style>
+  .wahsh-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 8, 11, 0.82);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 2000;
+  }
+  .wahsh-modal-backdrop.open {
+    display: flex;
+  }
+  .wahsh-modal {
+    width: 100%;
+    max-width: 460px;
+    max-height: 78vh;
+    background: linear-gradient(180deg, #0d2026 0%, #071216 100%);
+    border: 1.5px solid #18e079;
+    border-radius: 16px;
+    padding: 14px;
+    color: #ffffff;
+    box-shadow: 0 0 28px rgba(24, 224, 121, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wahsh-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 8px;
+  }
+  .wahsh-modal-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #18e079;
+  }
+  .wahsh-modal-close {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: #fff;
+    border-radius: 8px;
+    padding: 2px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .wahsh-modal-body {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .wahsh-item-row {
+    background: rgba(14, 34, 40, 0.85);
+    border: 1px solid rgba(37, 208, 230, 0.28);
+    border-radius: 10px;
+    padding: 9px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .wahsh-item-row.active-srv {
+    border-color: #18e079;
+    box-shadow: inset 0 0 10px rgba(24, 224, 121, 0.16);
+  }
+  .wahsh-pill-btn {
+    background: #18e079;
+    color: #05120c;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+</style>
+
+<div id="wahshModalBackdrop" class="wahsh-modal-backdrop" onclick="if(event.target===this)closeWahshModal()">
+  <div class="wahsh-modal">
+    <div class="wahsh-modal-header">
+      <div id="wahshModalTitle" class="wahsh-modal-title">نافذة الوحش</div>
+      <button class="wahsh-modal-close" onclick="closeWahshModal()">إغلاق ✕</button>
+    </div>
+    <div id="wahshModalBody" class="wahsh-modal-body"></div>
+  </div>
+</div>
+
+<script>
+  let wahshState = window.latestNativeState || null;
+
+  function openWahshModal(title, htmlContent) {
+    document.getElementById('wahshModalTitle').innerText = title;
+    document.getElementById('wahshModalBody').innerHTML = htmlContent;
+    document.getElementById('wahshModalBackdrop').classList.add('open');
+  }
+
+  function closeWahshModal() {
+    document.getElementById('wahshModalBackdrop').classList.remove('open');
+  }
+
+  function bridgeCall(fnName, ...args) {
+    try {
+      if (window.AndroidBridge && typeof window.AndroidBridge[fnName] === 'function') {
+        const res = window.AndroidBridge[fnName](...args);
+        if (res) {
+          window.onNativeStateUpdate(res);
+          return JSON.parse(res);
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  const prevStateHandler = window.onNativeStateUpdate;
+  window.onNativeStateUpdate = function(jsonStr) {
+    if (prevStateHandler) prevStateHandler(jsonStr);
+    try {
+      const st = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
+      wahshState = st;
+      window.latestNativeState = st;
+
+      const srvInfo = document.querySelector('.server-info');
+      if (srvInfo && st.serverName) {
+        srvInfo.innerHTML =
+          `<div>أقرب خادم: <strong>${st.serverName}</strong></div>` +
+          `<div>زمن الاستجابة (${st.serverCount || 22} خادم): <span class="ping-highlight" id="serverPing">${st.ping} ms</span></div>`;
+      }
+
+      const boostBtn = document.querySelector('.boost-main-btn span');
+      if (boostBtn && typeof st.running === 'boolean') {
+        boostBtn.innerText = st.running ? 'تشغيل التحسين الفوري' : 'إعادة تشغيل المحرك';
+      }
+    } catch (e) {}
+  };
+
+  // 1. مفتاح التبديل التلقائي (Auto-Switch)
+  window.toggleAutoSwitch = function(el) {
+    const enabled = !!el.checked;
+    const st = bridgeCall('setAutoSwitch', enabled);
+    const statusEl = document.getElementById('autoStatus');
+    if (statusEl) {
+      statusEl.innerText = enabled ? '• يعمل الآن' : '• متوقف';
+      statusEl.style.color = enabled ? '#18e079' : '#8ea5ad';
+    }
+    showToast(enabled
+      ? `التبديل التلقائي مفعّل (عتبة ≥ ${st?.threshold || 10}%، تهدئة ${st?.cooldown || 30} ث)`
+      : 'التبديل التلقائي متوقف (مراقبة وعرض فقط)');
+  };
+
+  // 2. عتبة التحسن
+  const thrValues = [10, 15, 20];
+  let thrIndex = 0;
+  window.cycleThreshold = function() {
+    thrIndex = (thrIndex + 1) % thrValues.length;
+    const val = thrValues[thrIndex];
+    const st = bridgeCall('setThreshold', val);
+    const el = document.getElementById('thresholdVal');
+    if (el) el.innerText = `≥ ${st?.threshold || val}% ⌄`;
+    showToast(`تم ضبط عتبة التحسن على ≥ ${st?.threshold || val}%`);
+  };
+
+  // 3. فترة التهدئة (Cooldown)
+  const cdValues = [30, 60, 15];
+  let cdIndex = 0;
+  window.cycleCooldown = function() {
+    cdIndex = (cdIndex + 1) % cdValues.length;
+    const val = cdValues[cdIndex];
+    const st = bridgeCall('setCooldown', val);
+    const el = document.getElementById('cooldownVal');
+    if (el) el.innerText = `${st?.cooldown || val} ث ⌄`;
+    showToast(`تم ضبط فترة التهدئة على ${st?.cooldown || val} ثانية`);
+  };
+
+  // 4. فحص الخوادم وعرض القائمة الكاملة
+  window.scanServers = function() {
+    showToast('جاري اختبار خوادم DNS واختيار الأسرع...');
+    const st = bridgeCall('scanServers') || wahshState;
+    const list = (st && Array.isArray(st.servers)) ? st.servers : [];
+    if (!list.length) {
+      openWahshModal('فحص الخوادم', '<div>جاري جمع قراءات الخوادم من المحرك...</div>');
+      return;
+    }
+    const rows = list.map(s => `
+      <div class="wahsh-item-row ${s.active ? 'active-srv' : ''}" onclick="selectManualServer('${s.ip}')">
+        <div>
+          <div style="font-weight:800;color:#fff;">${s.active ? '✔ ' : ''}${s.name} <span style="color:#25d0e6;">(${s.ip})</span></div>
+          <div style="color:#9cb4bc;font-size:10.5px;">${s.region} • ${s.category || 'DNS'} • جيتر ${s.jitter} ms</div>
+        </div>
+        <button class="wahsh-pill-btn">${s.ping} ms</button>
+      </div>
+    `).join('');
+    openWahshModal(`نتائج فحص الخوادم (${list.length} خادم)`, rows);
+  };
+
+  window.selectManualServer = function(ip) {
+    const st = bridgeCall('selectServer', ip);
+    closeWahshModal();
+    if (st) {
+      showToast(`تم تثبيت الخادم: ${st.serverName}`);
+    }
+  };
+
+  // 5. زر التحسين الفوري / التسريع
+  window.instantBoost = function() {
+    const st = bridgeCall('instantBoost') || wahshState;
+    if (st) {
+      showToast(`⚡ تم التحسين: ${st.serverName} (${st.ping} ms | جيتر ${st.jitter} ms)`);
+    } else {
+      showToast('⚡ تم تشغيل التحسين الفوري');
+    }
+  };
+
+  // 6. ربط بقية الأزرار والبطاقات التكتيكية
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuBtn = document.querySelector('.menu-btn');
+    if (menuBtn) {
+      menuBtn.onclick = () => {
+        openWahshModal('قائمة التحكم السريع', `
+          <div class="wahsh-item-row" onclick="closeWahshModal(); instantBoost();">
+            <div><b>تشغيل التحسين الفوري</b><div style="color:#9cb4bc;font-size:10.5px;">اختيار أسرع خادم وتفعيل التوجيه</div></div>
+            <span class="wahsh-pill-btn">تشغيل</span>
+          </div>
+          <div class="wahsh-item-row" onclick="closeWahshModal(); scanServers();">
+            <div><b>فحص جميع الخوادم</b><div style="color:#9cb4bc;font-size:10.5px;">عرض ومقارنة زمن الاستجابة والجيتر</div></div>
+            <span class="wahsh-pill-btn">فحص</span>
+          </div>
+          <div class="wahsh-item-row" onclick="const s=bridgeCall('toggleEngine'); closeWahshModal(); showToast(s?.running?'تم تشغيل المحرك':'تم إيقاف المحرك');">
+            <div><b>حالة محرك الخلفية</b><div style="color:#9cb4bc;font-size:10.5px;">تشغيل أو إيقاف الفحص الدوري</div></div>
+            <span class="wahsh-pill-btn">${wahshState?.running !== false ? 'إيقاف' : 'تشغيل'}</span>
+          </div>
+        `);
+      };
+    }
+
+    document.querySelectorAll('.tac-card').forEach(card => {
+      const title = card.querySelector('.tac-title')?.innerText?.trim() || '';
+
+      if (title.includes('بدء جلسة لعب')) {
+        card.onclick = () => {
+          const st = bridgeCall('toggleGamingMode');
+          const active = !!st?.gamingMode;
+          showToast(active
+            ? '🎮 وضع جلسة اللعب مفعّل: فحص كل 2 ثانية وأداء عالٍ'
+            : 'تم إيقاف وضع جلسة اللعب والعودة للوضع القياسي');
+        };
+      } else if (title.includes('فحص الخوادم')) {
+        card.onclick = () => window.scanServers();
+      } else if (title.includes('التسريع')) {
+        card.onclick = () => window.instantBoost();
+      } else if (title.includes('عرض السجل')) {
+        card.onclick = () => {
+          const st = wahshState || bridgeCall('getState');
+          const logs = (st && Array.isArray(st.logs)) ? st.logs : [];
+          if (!logs.length) {
+            openWahshModal('سجل التبديل والعمليات', '<div>لا توجد عمليات مسجلة بعد.</div>');
+            return;
+          }
+          const html = logs.map(l => `
+            <div class="wahsh-item-row" style="cursor:default;">
+              <div>
+                <div style="font-weight:800;color:#18e079;">[${l.time}] ${l.from} ← ${l.to}</div>
+                <div style="color:#d5e6eb;font-size:11px;margin-top:2px;">السبب: ${l.reason}</div>
+              </div>
+            </div>
+          `).join('');
+          openWahshModal(`سجل العمليات (${logs.length})`, html);
+        };
+      } else if (title.includes('الملفات التعريف')) {
+        card.onclick = () => {
+          const st = wahshState || bridgeCall('getState');
+          const current = st?.profile || 'الوضع التنافسي العام';
+          openWahshModal('إدارة ملفات التعريف', `
+            <div style="color:#9cb4bc;margin-bottom:4px;">الملف النشط حالياً: <b style="color:#18e079;">${current}</b></div>
+            <div class="wahsh-item-row" onclick="const r=bridgeCall('cycleProfile'); closeWahshModal(); showToast('الملف النشط: '+(r?.profile||''));">
+              <div><b>التبديل إلى ملف اللعب التالي</b><div style="color:#9cb4bc;font-size:10.5px;">تطبيق إعدادات العتبة والتهدئة ووضع اللعب تلقائياً</div></div>
+              <span class="wahsh-pill-btn">تطبيق</span>
+            </div>
+          `);
+        };
+      } else if (title.includes('إعدادات الشبكة')) {
+        card.onclick = () => {
+          const st = wahshState || bridgeCall('getState');
+          openWahshModal('إعدادات الشبكة والتوجيه', `
+            <div class="wahsh-item-row" style="cursor:default;">
+              <div><b>الخادم النشط:</b> ${st?.serverName || 'Cloudflare Primary (1.1.1.1)'}</div>
+              <span class="wahsh-pill-btn">${st?.ping || 12} ms</span>
+            </div>
+            <div class="wahsh-item-row" style="cursor:default;">
+              <div><b>التبديل التلقائي:</b> ${st?.autoSwitch ? 'مفعّل' : 'متوقف'} • <b>العتبة:</b> ≥ ${st?.threshold || 10}%</div>
+            </div>
+            <div class="wahsh-item-row" style="cursor:default;">
+              <div><b>فترة التهدئة:</b> ${st?.cooldown || 30} ثانية • <b>التوجيه:</b> VpnService محلي</div>
+            </div>
+          `);
+        };
+      }
+    });
+
+    document.querySelectorAll('.footer-bar .side-action').forEach(btn => {
+      const lbl = btn.innerText || '';
+      if (lbl.includes('إحصائيات')) {
+        btn.onclick = () => {
+          const st = wahshState || bridgeCall('getState');
+          openWahshModal('إحصائيات الأداء والاستقرار', `
+            <div class="wahsh-item-row" style="cursor:default;"><div><b>متوسط البينغ:</b></div><span class="wahsh-pill-btn">${st?.avgPing || st?.ping || 12} ms</span></div>
+            <div class="wahsh-item-row" style="cursor:default;"><div><b>متوسط الجيتر:</b></div><span class="wahsh-pill-btn">${st?.avgJitter || st?.jitter || 1} ms</span></div>
+            <div class="wahsh-item-row" style="cursor:default;"><div><b>إجمالي العينات المقاسة:</b></div><span class="wahsh-pill-btn">${st?.samples || 0}</span></div>
+            <div class="wahsh-item-row" style="cursor:default;"><div><b>عدد الخوادم المراقبة:</b></div><span class="wahsh-pill-btn">${st?.serverCount || 22}</span></div>
+          `);
+        };
+      } else if (lbl.includes('معلومات')) {
+        btn.onclick = () => {
+          openWahshModal('عن تطبيق الوحش', `
+            <div style="line-height:1.7;color:#d5e6eb;">
+              <b>الوحش</b> هو مدير ومبدّل تلقائي ذكي لخوادم DNS مخصص للألعاب، يراقب زمن الاستجابة (Ping) وتذبذبه (Jitter) ويختار المسار الأسرع تلقائياً عبر عتبة التحسن وفترة التهدئة مع توجيه محلي عبر VpnService.
+            </div>
+          `);
+        };
+      }
+    });
+  });
+</script>
