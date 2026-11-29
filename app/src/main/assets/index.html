@@ -1665,3 +1665,168 @@
     };
   })();
 </script>
+
+<script>
+  (function() {
+    let dlSeries = [];
+    let ulSeries = [];
+    let dlTexts = [];
+    let ulTexts = [];
+
+    function formatValAdaptive(mbps) {
+      if (mbps >= 1000) return (mbps / 1000).toFixed(2) + 'G';
+      if (mbps >= 1) return (mbps >= 100 ? mbps.toFixed(0) : mbps.toFixed(1)) + 'M';
+      const kbps = Math.round(mbps * 1000);
+      return kbps + 'K';
+    }
+
+    if (typeof window.drawChart === 'function') {
+      window.drawChart = function() {
+        const canvas = document.getElementById('liveChart');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.parentElement.clientWidth;
+        const h = canvas.parentElement.clientHeight;
+        if (!w || !h) return;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const dlArr = dlSeries.length ? dlSeries : [0];
+        const ulArr = ulSeries.length ? ulSeries : [0];
+
+        const padLeft = 34;
+        const padRight = 48;
+        const padTop = 10;
+        const padBottom = 10;
+        const plotW = Math.max(20, w - padLeft - padRight);
+        const plotH = Math.max(20, h - padTop - padBottom);
+
+        // مقياس يتكيف حسب سرعة الشبكة الحالية (يدعم السرعات المنخفضة بالـ Kbps والعالية بالـ Mbps)
+        const peakMbps = Math.max(...dlArr, ...ulArr);
+        let maxScaleMbps;
+        if (peakMbps <= 0.2) maxScaleMbps = 0.5;
+        else if (peakMbps <= 1.0) maxScaleMbps = 1.0;
+        else if (peakMbps <= 10.0) maxScaleMbps = Math.ceil(peakMbps * 1.25);
+        else maxScaleMbps = Math.ceil(peakMbps * 1.2);
+
+        const levels = [maxScaleMbps, maxScaleMbps / 2, 0];
+        ctx.font = '700 8.5px Cairo, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        levels.forEach(val => {
+          const y = padTop + plotH - ((val / maxScaleMbps) * plotH);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padLeft, y);
+          ctx.lineTo(w - padRight, y);
+          ctx.stroke();
+
+          ctx.fillStyle = '#8fa5ad';
+          ctx.fillText(formatValAdaptive(val), padLeft - 3, y);
+        });
+
+        function drawWave(series, labelsArr, strokeColor, fillTop, fillBottom, badgeOffsetY) {
+          const count = series.length;
+          const stepX = count > 1 ? (plotW / (count - 1)) : 0;
+          const pts = series.map((v, i) => ({
+            x: count > 1 ? (padLeft + i * stepX) : (padLeft + plotW),
+            y: padTop + plotH - ((Math.max(0, Math.min(maxScaleMbps, v)) / maxScaleMbps) * plotH)
+          }));
+
+          if (pts.length > 1) {
+            const grad = ctx.createLinearGradient(0, padTop, 0, padTop + plotH);
+            grad.addColorStop(0, fillTop);
+            grad.addColorStop(1, fillBottom);
+
+            ctx.beginPath();
+            pts.forEach((pt, i) => {
+              if (i === 0) ctx.moveTo(pt.x, pt.y);
+              else {
+                const prev = pts[i - 1];
+                const cx = (prev.x + pt.x) / 2;
+                ctx.bezierCurveTo(cx, prev.y, cx, pt.y, pt.x, pt.y);
+              }
+            });
+            ctx.lineTo(pts[pts.length - 1].x, padTop + plotH);
+            ctx.lineTo(pts[0].x, padTop + plotH);
+            ctx.closePath();
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            ctx.beginPath();
+            pts.forEach((pt, i) => {
+              if (i === 0) ctx.moveTo(pt.x, pt.y);
+              else {
+                const prev = pts[i - 1];
+                const cx = (prev.x + pt.x) / 2;
+                ctx.bezierCurveTo(cx, prev.y, cx, pt.y, pt.x, pt.y);
+              }
+            });
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = 2.4;
+            ctx.shadowColor = strokeColor;
+            ctx.shadowBlur = 7;
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+          }
+
+          const lastPt = pts[pts.length - 1];
+          const lastText = labelsArr.length ? labelsArr[labelsArr.length - 1] : formatValAdaptive(series[series.length - 1]);
+
+          ctx.fillStyle = strokeColor;
+          ctx.beginPath();
+          ctx.arc(lastPt.x, lastPt.y, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          const badgeX = padLeft + plotW + 4;
+          const badgeY = Math.max(padTop + 7, Math.min(padTop + plotH - 7, lastPt.y + badgeOffsetY));
+
+          ctx.fillStyle = 'rgba(11, 28, 33, 0.96)';
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(badgeX, badgeY - 7.5, 42, 15, 4);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 7.5px Cairo, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(lastText, badgeX + 21, badgeY + 0.5);
+        }
+
+        drawWave(dlArr, dlTexts, '#18e079', 'rgba(24, 224, 121, 0.24)', 'rgba(24, 224, 121, 0.0)', -4);
+        drawWave(ulArr, ulTexts, '#25d0e6', 'rgba(37, 208, 230, 0.16)', 'rgba(37, 208, 230, 0.0)', 4);
+      };
+    }
+
+    const prevHandler = window.onNativeStateUpdate;
+    window.onNativeStateUpdate = function(jsonStr) {
+      if (prevHandler) prevHandler(jsonStr);
+      try {
+        const st = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
+        const ulMbps = typeof st.uploadMbps === 'number' ? st.uploadMbps : 0;
+        const dlMbps = typeof st.downloadMbps === 'number' ? st.downloadMbps : 0;
+        const ulLbl = st.uploadLabel || formatValAdaptive(ulMbps);
+        const dlLbl = st.downloadLabel || formatValAdaptive(dlMbps);
+
+        ulSeries.push(ulMbps);
+        if (ulSeries.length > 10) ulSeries.shift();
+        dlSeries.push(dlMbps);
+        if (dlSeries.length > 10) dlSeries.shift();
+
+        ulTexts.push(ulLbl);
+        if (ulTexts.length > 10) ulTexts.shift();
+        dlTexts.push(dlLbl);
+        if (dlTexts.length > 10) dlTexts.shift();
+
+        if (typeof window.drawChart === 'function') {
+          window.drawChart();
+        }
+      } catch (e) {}
+    };
+  })();
+</script>

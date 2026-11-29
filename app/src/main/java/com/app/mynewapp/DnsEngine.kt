@@ -3,6 +3,7 @@ package com.app.mynewapp
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.net.TrafficStats
 import kotlinx.coroutines.*
 import org.json.JSONArray
 import org.json.JSONObject
@@ -108,6 +109,15 @@ class DnsEngine(
     private var pingSum: Long = 0L
     private var jitterSum: Long = 0L
 
+    private var lastRxBytes: Long = TrafficStats.getTotalRxBytes()
+    private var lastTxBytes: Long = TrafficStats.getTotalTxBytes()
+    private var lastSpeedTimeNs: Long = System.nanoTime()
+
+    private var downloadMbps: Double = 0.0
+    private var uploadMbps: Double = 0.0
+    private var downloadLabel: String = "0 Kbps"
+    private var uploadLabel: String = "0 Kbps"
+
     private val logs = ArrayDeque<SwitchLogEntry>()
     val profiles = mapOf(
         "الوضع التنافسي العام" to mapOf("threshold" to 10, "cooldown" to 30, "gamingMode" to true),
@@ -116,7 +126,7 @@ class DnsEngine(
     )
 
     init {
-        addLog("النظام", activeServer.name, "بدء المراقبة الحية للشبكة وخوادم DNS")
+        addLog("النظام", activeServer.name, "بدء قياس السرعة الفعلي المتكيف مع الشبكة")
         startLoop()
     }
 
@@ -144,17 +154,74 @@ class DnsEngine(
         return NetworkInfo(hasInternet && validated, transport, metered)
     }
 
+    private fun updateRealThroughput() {
+        val nowNs = System.nanoTime()
+        val elapsedSec = ((nowNs - lastSpeedTimeNs) / 1_000_000_000.0).coerceAtLeast(0.1)
+
+        val curRx = TrafficStats.getTotalRxBytes()
+        val curTx = TrafficStats.getTotalTxBytes()
+
+        if (lastRxBytes >= 0 && curRx >= lastRxBytes) {
+            val rxBytesPerSec = (curRx - lastRxBytes) / elapsedSec
+            val rxMbps = (rxBytesPerSec * 8.0) / 1_000_000.0
+            downloadMbps = ((rxMbps * 100.0).roundToInt()) / 100.0
+            downloadLabel = formatSpeed(rxBytesPerSec)
+        } else {
+            downloadMbps = 0.0
+            downloadLabel = "0 Kbps"
+        }
+
+        if (lastTxBytes >= 0 && curTx >= lastTxBytes) {
+            val txBytesPerSec = (curTx - lastTxBytes) / elapsedSec
+            val txMbps = (txBytesPerSec * 8.0) / 1_000_000.0
+            uploadMbps = ((txMbps * 100.0).roundToInt()) / 100.0
+            uploadLabel = formatSpeed(txBytesPerSec)
+        } else {
+            uploadMbps = 0.0
+            uploadLabel = "0 Kbps"
+        }
+
+        lastRxBytes = curRx
+        lastTxBytes = curTx
+        lastSpeedTimeNs = nowNs
+    }
+
+    // تحويل معدل البايت/الثانية إلى Kbps أو Mbps أو Gbps حسب سرعة الشبكة الفعلية
+    private fun formatSpeed(bytesPerSec: Double): String {
+        val bitsPerSec = bytesPerSec * 8.0
+        return when {
+            bitsPerSec >= 1_000_000_000.0 -> {
+                val gbps = ((bitsPerSec / 1_000_000_000.0) * 100.0).roundToInt() / 100.0
+                "$gbps Gbps"
+            }
+            bitsPerSec >= 1_000_000.0 -> {
+                val mbps = bitsPerSec / 1_000_000.0
+                val rounded = if (mbps >= 100.0) {
+                    mbps.roundToInt().toString()
+                } else {
+                    (((mbps * 10.0).roundToInt()) / 10.0).toString()
+                }
+                "$rounded Mbps"
+            }
+            else -> {
+                val kbps = (bitsPerSec / 1_000.0).roundToInt()
+                "$kbps Kbps"
+            }
+        }
+    }
+
     fun startLoop() {
         monitorJob?.cancel()
         isRunning = true
         monitorJob = scope.launch {
             while (isActive) {
                 if (isRunning) {
+                    updateRealThroughput()
                     probeAllServers()
                     evaluateAutoSwitch()
                     pushStateToUi()
                 }
-                val delayMs = if (gamingModeEnabled) 2500L else 4000L
+                val delayMs = if (gamingModeEnabled) 1500L else 2000L
                 delay(delayMs)
             }
         }
@@ -164,16 +231,17 @@ class DnsEngine(
         isRunning = !isRunning
         if (isRunning) {
             startLoop()
-            addLog(activeServer.name, activeServer.name, "تشغيل محرك الفحص الحقيقي")
+            addLog(activeServer.name, activeServer.name, "تشغيل محرك المراقبة والقياس")
         } else {
             monitorJob?.cancel()
-            addLog(activeServer.name, activeServer.name, "إيقاف محرك الفحص")
+            addLog(activeServer.name, activeServer.name, "إيقاف محرك المراقبة")
         }
         return buildStateJson()
     }
 
     fun runInstantBoost(): String {
         scope.launch {
+            updateRealThroughput()
             probeAllServers()
             val best = servers.filter { it.lastPingMs != null }.minByOrNull { it.score() }
             if (best != null && best.ip != activeServer.ip) {
@@ -190,6 +258,7 @@ class DnsEngine(
 
     fun scanServersNow(): String {
         scope.launch {
+            updateRealThroughput()
             probeAllServers()
             pushStateToUi()
         }
@@ -418,6 +487,10 @@ class DnsEngine(
             put("networkConnected", net.connected)
             put("networkTransport", net.transport)
             put("networkMetered", net.metered)
+            put("downloadMbps", downloadMbps)
+            put("uploadMbps", uploadMbps)
+            put("downloadLabel", downloadLabel)
+            put("uploadLabel", uploadLabel)
             put("running", isRunning)
             put("autoSwitch", autoSwitchEnabled)
             put("threshold", improvementThresholdPct)
