@@ -7,8 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-dark: #070d10;
-    --panel-bg: rgba(13, 25, 30, 0.85);
+    --bg-dark: #060b0e;
+    --panel-bg: rgba(10, 23, 28, 0.88);
     --border-glow: #1b6b63;
     --neon-green: #18e079;
     --neon-cyan: #25d0e6;
@@ -16,149 +16,224 @@
     --text-muted: #8ea5ad;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
 
   body {
-    background: radial-gradient(circle at top center, #0e2429 0%, #060b0e 65%);
+    background:
+      radial-gradient(ellipse at 50% 4%, rgba(24, 224, 121, 0.16) 0%, rgba(37, 208, 230, 0.08) 28%, rgba(6, 11, 14, 0.98) 70%),
+      #060b0e;
     color: var(--text-main);
     min-height: 100vh;
-    padding: 12px 10px 20px;
+    padding: 10px 10px 18px;
     overflow-x: hidden;
   }
 
   /* الهيدر العلوي */
   .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 4px 6px 14px;
-  }
-
-  .status-badge {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--neon-green);
-    font-weight: 700;
-    font-size: 14px;
-    text-shadow: 0 0 8px rgba(24, 224, 121, 0.4);
-  }
-
-  .brand-center {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .logo-box {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-    border: 2px solid var(--neon-cyan);
-    box-shadow: 0 0 15px rgba(37, 208, 230, 0.45), inset 0 0 10px rgba(24, 224, 121, 0.3);
-    background: #09171a;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-
-  .brand-text h1 {
-    font-size: 28px;
-    font-weight: 900;
-    color: var(--neon-green);
-    line-height: 1;
-    text-shadow: 0 0 14px rgba(24, 224, 121, 0.5);
-  }
-
-  .brand-text p {
-    font-size: 11px;
-    color: #cde3e8;
-    margin-top: 2px;
+    display: grid;
+    grid-template-columns: 76px 1fr 76px;
+    align-items: start;
+    padding: 2px 4px 10px;
   }
 
   .menu-btn {
     background: none;
     border: none;
-    color: #fff;
-    font-size: 24px;
+    color: #e6f4f6;
+    font-size: 25px;
+    line-height: 1;
     cursor: pointer;
+    text-align: right;
+    padding-top: 4px;
   }
 
-  /* الإطارات ذات الحواف المشطوفة */
+  .brand-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-logo-wrap {
+    width: 92px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 14px rgba(24, 224, 121, 0.45)) drop-shadow(0 0 22px rgba(37, 208, 230, 0.25));
+    margin-bottom: 2px;
+  }
+
+  .brand-title {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--neon-green);
+    line-height: 1.05;
+    text-shadow: 0 0 16px rgba(24, 224, 121, 0.55);
+    letter-spacing: -0.5px;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    font-weight: 700;
+    color: #d7ecef;
+    margin-top: 2px;
+  }
+
+  .status-badge {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    color: var(--neon-green);
+    font-weight: 700;
+    font-size: 13px;
+    padding-top: 4px;
+    text-shadow: 0 0 8px rgba(24, 224, 121, 0.45);
+  }
+
+  /* البطاقات ذات الإطار النيون */
   .cyber-card {
-    background: var(--panel-bg);
-    border: 1.5px solid var(--border-glow);
+    background: linear-gradient(180deg, rgba(12, 26, 31, 0.9) 0%, rgba(7, 16, 20, 0.94) 100%);
+    border: 1.5px solid rgba(29, 125, 116, 0.78);
     border-radius: 14px;
-    padding: 12px;
+    padding: 10px 11px;
     position: relative;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 0 12px rgba(24, 224, 121, 0.06);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55), inset 0 0 14px rgba(24, 224, 121, 0.07);
   }
 
-  /* القسم العلوي (شبكة عمودين) */
+  /* القسم العلوي */
   .top-grid {
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 10px;
-    margin-bottom: 12px;
+    grid-template-columns: 1.38fr 1fr;
+    gap: 9px;
+    margin-bottom: 10px;
   }
 
   .card-title-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
+    color: #f1fbfc;
   }
 
   .live-pill {
-    background: rgba(24, 224, 121, 0.12);
-    border: 1px solid rgba(24, 224, 121, 0.4);
+    background: rgba(24, 224, 121, 0.14);
+    border: 1px solid rgba(24, 224, 121, 0.45);
     color: var(--neon-green);
-    padding: 2px 8px;
+    padding: 1px 8px;
     border-radius: 20px;
     font-size: 11px;
-    display: flex;
+    font-weight: 700;
+    display: inline-flex;
     align-items: center;
     gap: 4px;
   }
 
-  .dot-green { width: 7px; height: 7px; border-radius: 50%; background: var(--neon-green); box-shadow: 0 0 6px var(--neon-green); }
-  .dot-cyan { width: 7px; height: 7px; border-radius: 50%; background: var(--neon-cyan); box-shadow: 0 0 6px var(--neon-cyan); }
+  .dot-green {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--neon-green);
+    box-shadow: 0 0 7px var(--neon-green);
+  }
+
+  .dot-cyan {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--neon-cyan);
+    box-shadow: 0 0 7px var(--neon-cyan);
+  }
 
   /* أرقام البينغ والجيتر */
   .metrics-row {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    margin-bottom: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 4px;
   }
 
-  .metric-box { text-align: center; }
-  .metric-label { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 4px; }
-  .metric-val { font-size: 19px; font-weight: 900; color: #fff; direction: ltr; display: inline-block; }
-  .metric-val small { font-size: 12px; font-weight: 600; color: #cbd5e1; }
-  .metric-delta { font-size: 11px; color: var(--neon-green); direction: ltr; display: inline-block; margin-right: 3px; }
+  .metric-box {
+    text-align: center;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #b7ccd2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .metric-val-wrap {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+    direction: ltr;
+    margin-top: 1px;
+  }
+
+  .metric-val {
+    font-size: 20px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;
+  }
+
+  .metric-val small {
+    font-size: 11px;
+    font-weight: 700;
+    color: #c2d6dc;
+  }
+
+  .metric-delta {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--neon-green);
+  }
 
   /* الرسم البياني */
   .chart-wrap {
     position: relative;
     width: 100%;
-    height: 115px;
-    margin-top: 4px;
+    height: 124px;
+    margin-top: 2px;
   }
-  canvas { width: 100%; height: 100%; display: block; }
 
-  .chart-legend {
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .chart-footer-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 10px;
-    color: var(--text-muted);
-    margin-top: 6px;
-    padding-top: 4px;
-    border-top: 1px solid rgba(255,255,255,0.06);
+    color: #9cb2b9;
+    margin-top: 4px;
+    padding-top: 3px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .chart-legend-items {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
 
   /* بطاقة الخادم النشط */
@@ -166,48 +241,73 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 135px;
-    position: relative;
-    margin: 4px 0;
+    height: 132px;
+    margin: 2px 0 4px;
   }
 
-  .radar-svg { width: 135px; height: 135px; }
+  .radar-svg {
+    width: 132px;
+    height: 132px;
+    overflow: visible;
+  }
 
   .optimal-btn {
     width: 100%;
-    background: linear-gradient(90deg, rgba(24,224,121,0.18), rgba(37,208,230,0.15));
-    border: 1px solid var(--neon-green);
+    background: linear-gradient(90deg, rgba(24, 224, 121, 0.2), rgba(24, 224, 121, 0.08));
+    border: 1px solid rgba(24, 224, 121, 0.85);
     color: var(--neon-green);
     border-radius: 20px;
     padding: 5px 8px;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    margin: 6px 0 8px;
+    gap: 5px;
+    margin: 4px 0 7px;
     cursor: pointer;
+    box-shadow: 0 0 12px rgba(24, 224, 121, 0.16);
   }
 
-  .server-info { font-size: 11px; color: #d1e3e8; line-height: 1.6; }
-  .server-info span { color: var(--neon-green); font-weight: 700; direction: ltr; display: inline-block; }
+  .server-info {
+    font-size: 11px;
+    color: #d5e6eb;
+    line-height: 1.55;
+  }
 
-  /* قسم المحرك والإعدادات التلقائية */
+  .server-info strong {
+    color: #ffffff;
+    font-weight: 800;
+    direction: ltr;
+    display: inline-block;
+  }
+
+  .server-info .ping-highlight {
+    color: var(--neon-green);
+    font-weight: 900;
+    direction: ltr;
+    display: inline-block;
+  }
+
+  /* المحرك والإعدادات التلقائية */
   .engine-card {
-    margin-bottom: 12px;
-    background: linear-gradient(135deg, rgba(13,26,31,0.92), rgba(10,36,34,0.85));
+    margin-bottom: 10px;
+    background: linear-gradient(120deg, rgba(11, 24, 29, 0.94) 0%, rgba(11, 38, 36, 0.9) 100%);
   }
 
   .engine-controls {
     display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-columns: 1.25fr 0.95fr 0.95fr;
     align-items: center;
-    gap: 8px;
-    margin-top: 8px;
+    gap: 6px;
+    margin-top: 6px;
   }
 
-  .toggle-group { display: flex; align-items: center; gap: 8px; }
+  .toggle-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
   .switch {
     position: relative;
@@ -215,174 +315,260 @@
     height: 24px;
     flex-shrink: 0;
   }
-  .switch input { opacity: 0; width: 0; height: 0; }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
   .slider {
-    position: absolute; cursor: pointer; inset: 0;
-    background-color: #1e3338; border-radius: 24px; transition: .3s;
-    border: 1px solid #2e5955;
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #1c3136;
+    border-radius: 24px;
+    transition: 0.25s;
+    border: 1px solid #2c5b56;
   }
+
   .slider:before {
-    position: absolute; content: ""; height: 18px; width: 18px;
-    left: 3px; bottom: 2px; background-color: #fff;
-    border-radius: 50%; transition: .3s; box-shadow: 0 0 8px #fff;
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 2px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: 0.25s;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
   }
-  input:checked + .slider { background-color: var(--neon-green); border-color: var(--neon-green); }
-  input:checked + .slider:before { transform: translateX(19px); }
+
+  input:checked + .slider {
+    background-color: var(--neon-green);
+    border-color: var(--neon-green);
+    box-shadow: 0 0 12px rgba(24, 224, 121, 0.45);
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(19px);
+  }
 
   .setting-item {
     text-align: center;
-    border-right: 1px solid rgba(255,255,255,0.1);
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
     padding-right: 6px;
+    cursor: pointer;
   }
-  .setting-item .lbl { font-size: 11px; color: var(--text-muted); }
-  .setting-item .val { font-size: 13px; font-weight: 700; color: #fff; margin-top: 2px; cursor: pointer; }
 
-  /* قسم البطاقات التكتيكية */
+  .setting-item .lbl {
+    font-size: 11px;
+    color: #9cb4bc;
+  }
+
+  .setting-item .val {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-top: 2px;
+    direction: ltr;
+  }
+
+  /* البطاقات التكتيكية */
   .section-header {
     display: flex;
     align-items: center;
     gap: 6px;
     font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    padding-right: 4px;
+    font-weight: 800;
+    color: #f2fbfc;
+    margin-bottom: 8px;
+    padding-right: 2px;
   }
 
   .tactical-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .tac-card {
-    background: linear-gradient(180deg, rgba(16, 33, 38, 0.9) 0%, rgba(10, 20, 24, 0.95) 100%);
-    border: 1px solid #1e5c57;
+    background: linear-gradient(180deg, rgba(14, 30, 35, 0.94) 0%, rgba(8, 17, 21, 0.98) 100%);
+    border: 1px solid rgba(30, 118, 110, 0.78);
     border-radius: 12px;
-    padding: 12px 6px;
-    text-align: center;
+    padding: 10px 8px 9px;
     cursor: pointer;
-    transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
     position: relative;
+    transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: inset 0 0 10px rgba(37, 208, 230, 0.05);
   }
 
   .tac-card:active {
     transform: scale(0.96);
     border-color: var(--neon-green);
-    box-shadow: 0 0 12px rgba(24, 224, 121, 0.35);
+    box-shadow: 0 0 14px rgba(24, 224, 121, 0.35);
+  }
+
+  .tac-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+  }
+
+  .tac-chevron {
+    color: rgba(164, 198, 206, 0.65);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
   }
 
   .tac-icon {
-    width: 34px;
-    height: 34px;
-    margin: 0 auto 6px;
+    width: 30px;
+    height: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  .tac-title { font-size: 12px; font-weight: 700; color: #fff; }
-  .tac-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+  .tac-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #ffffff;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
-  /* الفوتر وزر التشغيل الفوري */
+  .tac-sub {
+    font-size: 10px;
+    color: #8ea5ad;
+    text-align: right;
+    margin-top: 1px;
+  }
+
+  /* الفوتر */
   .footer-bar {
-    display: flex;
+    display: grid;
+    grid-template-columns: 56px 1fr 56px;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
 
   .side-action {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
-    color: var(--text-muted);
+    justify-content: center;
+    gap: 2px;
+    color: #9cb2b9;
     font-size: 11px;
+    font-weight: 700;
     background: none;
     border: none;
     cursor: pointer;
-    min-width: 48px;
   }
 
   .boost-main-btn {
-    flex: 1;
-    background: linear-gradient(90deg, #10a85b 0%, #1ee880 50%, #10a85b 100%);
-    border: none;
+    width: 100%;
+    background: linear-gradient(90deg, #0ea659 0%, #1ee67e 50%, #0ea659 100%);
+    border: 1px solid rgba(134, 255, 191, 0.45);
     border-radius: 26px;
-    padding: 12px 16px;
-    color: #fff;
+    padding: 11px 16px;
+    color: #ffffff;
     font-size: 16px;
     font-weight: 900;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    box-shadow: 0 0 20px rgba(24, 224, 121, 0.5);
+    box-shadow: 0 0 22px rgba(24, 224, 121, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.35);
     cursor: pointer;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
-    transition: transform 0.15s;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    transition: transform 0.14s ease;
   }
 
-  .boost-main-btn:active { transform: scale(0.97); }
+  .boost-main-btn:active {
+    transform: scale(0.97);
+  }
 
   /* إشعار Toast */
   .toast {
     position: fixed;
-    bottom: 80px;
+    bottom: 76px;
     left: 50%;
     transform: translateX(-50%) translateY(20px);
-    background: rgba(11, 28, 30, 0.95);
+    background: rgba(9, 25, 29, 0.96);
     border: 1px solid var(--neon-green);
     color: var(--neon-green);
     padding: 8px 18px;
     border-radius: 20px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     opacity: 0;
     pointer-events: none;
-    transition: all 0.25s ease;
+    transition: all 0.22s ease;
     z-index: 999;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+    white-space: nowrap;
   }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 </style>
 </head>
 <body>
 
   <!-- الهيدر -->
   <header class="header">
+    <button class="menu-btn" onclick="showToast('القائمة الرئيسية')">☰</button>
+
+    <div class="brand-center">
+      <div class="hero-logo-wrap">
+        <svg viewBox="0 0 120 96" width="90" height="74" fill="none">
+          <defs>
+            <linearGradient id="wolfGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#25d0e6"/>
+              <stop offset="55%" stop-color="#18e079"/>
+              <stop offset="100%" stop-color="#0d8a4c"/>
+            </linearGradient>
+          </defs>
+          <!-- آذان ورأس الذئب -->
+          <path d="M22 14L38 28L60 22L82 28L98 14L91 44L103 58L79 82H41L17 58L29 44L22 14Z"
+                fill="#091d22" stroke="url(#wolfGrad)" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- تفاصيل الوجه والفرو -->
+          <path d="M35 34L48 44L39 54M85 34L72 44L81 54" stroke="#18e079" stroke-width="2" opacity="0.85"/>
+          <!-- العيون المتوهجة -->
+          <polygon points="36,45 49,49 38,53" fill="#25d0e6"/>
+          <polygon points="84,45 71,49 82,53" fill="#25d0e6"/>
+          <!-- الأنف والفك -->
+          <path d="M51 60L60 54L69 60L64 69H56L51 60Z" fill="#18e079"/>
+          <path d="M47 71L53 81M73 71L67 81M56 73L58 80M64 73L62 80" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-title">الوحش</div>
+      <div class="brand-sub">أداء أعلى .. لعب أمتع</div>
+    </div>
+
     <div class="status-badge">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18e079" stroke-width="2.2">
-        <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/>
-        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="#18e079"/>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#18e079" stroke-width="2.3">
+        <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+        <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+        <circle cx="12" cy="20" r="1.2" fill="#18e079"/>
       </svg>
       <span>متصل</span>
     </div>
-
-    <div class="brand-center">
-      <div class="brand-text">
-        <h1>الوحش</h1>
-        <p>أداء أعلى .. لعب أمتع</p>
-      </div>
-      <div class="logo-box">
-        <!-- شعار الوحش المضيء -->
-        <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
-          <path d="M14 14L24 22L32 18L40 22L50 14L46 32L52 42L38 52H26L12 42L18 32L14 14Z" fill="#0d2b2e" stroke="#18e079" stroke-width="2.5"/>
-          <polygon points="22,28 28,31 23,33" fill="#25d0e6"/>
-          <polygon points="42,28 36,31 41,33" fill="#25d0e6"/>
-          <path d="M26 40L32 36L38 40L35 46H29L26 40Z" fill="#18e079"/>
-          <path d="M27 42L29 47M37 42L35 47" stroke="#ffffff" stroke-width="2"/>
-        </svg>
-      </div>
-    </div>
-
-    <button class="menu-btn" onclick="showToast('القائمة الرئيسية')">☰</button>
   </header>
 
   <!-- القسم العلوي: المنحنى اللحظي + الخادم النشط -->
   <section class="top-grid">
-    <!-- بطاقة المنحنى اللحظي -->
+    <!-- المنحنى اللحظي -->
     <div class="cyber-card">
       <div class="card-title-row">
         <span>المنحنى اللحظي 📈</span>
@@ -392,14 +578,15 @@
       <div class="metrics-row">
         <div class="metric-box">
           <div class="metric-label">⏱ البينغ</div>
-          <div>
+          <div class="metric-val-wrap">
             <span class="metric-val" id="pingVal">12 <small>ms</small></span>
             <span class="metric-delta" id="pingDelta">▼-2</span>
           </div>
         </div>
+
         <div class="metric-box">
           <div class="metric-label">〰 الجيتر</div>
-          <div>
+          <div class="metric-val-wrap">
             <span class="metric-val" id="jitterVal">1 <small>ms</small></span>
             <span class="metric-delta" id="jitterDelta">▼-1</span>
           </div>
@@ -410,41 +597,67 @@
         <canvas id="liveChart"></canvas>
       </div>
 
-      <div class="chart-legend">
-        <span><span class="dot-green" style="display:inline-block;margin-left:3px;"></span> البينغ (Ping)</span>
-        <span><span class="dot-cyan" style="display:inline-block;margin-left:3px;"></span> الجيتر (Jitter)</span>
+      <div class="chart-footer-row">
+        <div class="chart-legend-items">
+          <span><span class="dot-green" style="display:inline-block;margin-left:3px;vertical-align:middle;"></span> البينغ (Ping)</span>
+          <span><span class="dot-cyan" style="display:inline-block;margin-left:3px;vertical-align:middle;"></span> الجيتر (Jitter)</span>
+        </div>
+        <span>الزمن</span>
       </div>
     </div>
 
-    <!-- بطاقة الخادم النشط -->
+    <!-- الخادم النشط -->
     <div class="cyber-card">
       <div class="card-title-row">
         <span>الخادم النشط</span>
-        <span style="color:var(--neon-green);">🌐</span>
+        <span style="color:var(--neon-cyan);font-size:15px;">🌐</span>
       </div>
 
       <div class="radar-container">
         <svg class="radar-svg" viewBox="0 0 140 140">
-          <circle cx="70" cy="70" r="56" fill="none" stroke="rgba(37,208,230,0.2)" stroke-width="1" stroke-dasharray="4 3"/>
-          <circle cx="70" cy="70" r="38" fill="none" stroke="rgba(24,224,121,0.25)" stroke-width="1"/>
-          <line x1="70" y1="14" x2="70" y2="126" stroke="rgba(37,208,230,0.35)" stroke-width="1.5"/>
-          <line x1="14" y1="70" x2="126" y2="70" stroke="rgba(37,208,230,0.35)" stroke-width="1.5"/>
-          <line x1="30" y1="30" x2="110" y2="110" stroke="rgba(37,208,230,0.25)" stroke-width="1.2"/>
-          <line x1="110" y1="30" x2="30" y2="110" stroke="rgba(37,208,230,0.25)" stroke-width="1.2"/>
-          <!-- المركز -->
-          <circle cx="70" cy="70" r="20" fill="#0d292a" stroke="#18e079" stroke-width="2"/>
-          <rect x="61" y="61" width="18" height="4" rx="1" fill="#18e079"/>
-          <rect x="61" y="68" width="18" height="4" rx="1" fill="#18e079"/>
-          <rect x="61" y="75" width="18" height="4" rx="1" fill="#18e079"/>
-          <!-- العقد الطرفية -->
-          <circle cx="70" cy="16" r="10" fill="#0f252b" stroke="#25d0e6" stroke-width="1.5"/>
-          <circle cx="112" cy="34" r="10" fill="#0f252b" stroke="#18e079" stroke-width="1.5"/>
-          <circle cx="122" cy="70" r="10" fill="#0f252b" stroke="#18e079" stroke-width="1.5"/>
-          <circle cx="110" cy="108" r="10" fill="#0f252b" stroke="#25d0e6" stroke-width="1.5"/>
-          <circle cx="70" cy="122" r="10" fill="#0f252b" stroke="#18e079" stroke-width="1.5"/>
-          <circle cx="30" cy="108" r="10" fill="#0f252b" stroke="#25d0e6" stroke-width="1.5"/>
-          <circle cx="18" cy="70" r="10" fill="#0f252b" stroke="#18e079" stroke-width="1.5"/>
-          <circle cx="30" cy="34" r="10" fill="#0f252b" stroke="#25d0e6" stroke-width="1.5"/>
+          <circle cx="70" cy="70" r="56" fill="none" stroke="rgba(37, 208, 230, 0.26)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <circle cx="70" cy="70" r="39" fill="none" stroke="rgba(24, 224, 121, 0.28)" stroke-width="1.2"/>
+          <line x1="70" y1="14" x2="70" y2="126" stroke="rgba(37, 208, 230, 0.35)" stroke-width="1.2"/>
+          <line x1="14" y1="70" x2="126" y2="70" stroke="rgba(37, 208, 230, 0.35)" stroke-width="1.2"/>
+          <line x1="30" y1="30" x2="110" y2="110" stroke="rgba(24, 224, 121, 0.25)" stroke-width="1.1"/>
+          <line x1="110" y1="30" x2="30" y2="110" stroke="rgba(24, 224, 121, 0.25)" stroke-width="1.1"/>
+
+          <!-- العقد المحيطة -->
+          <circle cx="70" cy="14" r="10.5" fill="#0b2228" stroke="#25d0e6" stroke-width="1.5"/>
+          <rect x="65" y="10" width="10" height="2.4" rx="1" fill="#25d0e6"/>
+          <rect x="65" y="13.5" width="10" height="2.4" rx="1" fill="#25d0e6"/>
+          <rect x="65" y="17" width="10" height="2.4" rx="1" fill="#25d0e6"/>
+
+          <circle cx="110" cy="30" r="10.5" fill="#0b2228" stroke="#18e079" stroke-width="1.5"/>
+          <circle cx="110" cy="30" r="4" fill="none" stroke="#18e079" stroke-width="1.5"/>
+
+          <circle cx="126" cy="70" r="10.5" fill="#0b2228" stroke="#18e079" stroke-width="1.5"/>
+          <rect x="121" y="66" width="10" height="2.4" rx="1" fill="#18e079"/>
+          <rect x="121" y="69.5" width="10" height="2.4" rx="1" fill="#18e079"/>
+          <rect x="121" y="73" width="10" height="2.4" rx="1" fill="#18e079"/>
+
+          <circle cx="110" cy="110" r="10.5" fill="#0b2228" stroke="#25d0e6" stroke-width="1.5"/>
+          <path d="M106 112L110 105L114 112Z" fill="#25d0e6"/>
+
+          <circle cx="70" cy="126" r="10.5" fill="#0b2228" stroke="#18e079" stroke-width="1.5"/>
+          <circle cx="70" cy="125" r="3" fill="#18e079"/>
+
+          <circle cx="30" cy="110" r="10.5" fill="#0b2228" stroke="#25d0e6" stroke-width="1.5"/>
+          <path d="M26 112L30 105L34 112Z" fill="#25d0e6"/>
+
+          <circle cx="14" cy="70" r="10.5" fill="#0b2228" stroke="#18e079" stroke-width="1.5"/>
+          <rect x="9" y="66" width="10" height="2.4" rx="1" fill="#18e079"/>
+          <rect x="9" y="69.5" width="10" height="2.4" rx="1" fill="#18e079"/>
+          <rect x="9" y="73" width="10" height="2.4" rx="1" fill="#18e079"/>
+
+          <circle cx="30" cy="30" r="10.5" fill="#0b2228" stroke="#25d0e6" stroke-width="1.5"/>
+          <rect x="25" y="27.5" width="10" height="5" rx="2" fill="none" stroke="#25d0e6" stroke-width="1.4"/>
+
+          <!-- الخادم المركزي -->
+          <circle cx="70" cy="70" r="21" fill="#0a2729" stroke="#18e079" stroke-width="2.2"/>
+          <rect x="60" y="60" width="20" height="4.5" rx="1.2" fill="#18e079"/>
+          <rect x="60" y="67.5" width="20" height="4.5" rx="1.2" fill="#18e079"/>
+          <rect x="60" y="75" width="20" height="4.5" rx="1.2" fill="#18e079"/>
         </svg>
       </div>
 
@@ -454,12 +667,12 @@
 
       <div class="server-info">
         <div>أقرب خادم: <strong>Frankfurt, DE</strong> 🇩🇪</div>
-        <div>زمن الاستجابة: <span id="serverPing">12 ms</span></div>
+        <div>زمن الاستجابة: <span class="ping-highlight" id="serverPing">12 ms</span></div>
       </div>
     </div>
   </section>
 
-  <!-- قسم المحرك والإعدادات التلقائية -->
+  <!-- المحرك والإعدادات التلقائية -->
   <section class="cyber-card engine-card">
     <div class="card-title-row" style="margin-bottom:4px;">
       <span>⚙️ المحرك والإعدادات التلقائية</span>
@@ -472,8 +685,8 @@
           <span class="slider"></span>
         </label>
         <div>
-          <div style="font-size:12px;font-weight:700;">التبديل التلقائي</div>
-          <div id="autoStatus" style="font-size:10px;color:var(--neon-green);">• يعمل الآن</div>
+          <div style="font-size:12px;font-weight:800;">التبديل التلقائي</div>
+          <div id="autoStatus" style="font-size:10.5px;font-weight:700;color:var(--neon-green);">• يعمل الآن</div>
         </div>
       </div>
 
@@ -489,65 +702,96 @@
     </div>
   </section>
 
-  <!-- قسم البطاقات التكتيكية -->
+  <!-- البطاقات التكتيكية -->
   <div class="section-header">⚡ البطاقات التكتيكية</div>
   <section class="tactical-grid">
     <div class="tac-card" onclick="showToast('تم تفعيل وضع الأداء العالي للألعاب')">
-      <div class="tac-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#25d0e6" stroke-width="2">
-          <rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r="1" fill="#18e079"/><circle cx="17" cy="13" r="1" fill="#18e079"/>
-        </svg>
+      <div class="tac-top">
+        <div class="tac-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#25d0e6" stroke-width="2">
+            <rect x="2" y="6" width="20" height="12" rx="6"/>
+            <path d="M6 12h4M8 10v4"/>
+            <circle cx="15.5" cy="11" r="1.1" fill="#18e079"/>
+            <circle cx="17.5" cy="13" r="1.1" fill="#18e079"/>
+          </svg>
+        </div>
+        <span class="tac-chevron">›</span>
       </div>
       <div class="tac-title">بدء جلسة لعب</div>
       <div class="tac-sub">وضع الأداء العالي</div>
     </div>
 
     <div class="tac-card" onclick="scanServers()">
-      <div class="tac-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#18e079" stroke-width="2">
-          <rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="10" width="18" height="5" rx="1"/><rect x="3" y="16" width="18" height="5" rx="1"/>
-        </svg>
+      <div class="tac-top">
+        <div class="tac-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#18e079" stroke-width="2">
+            <rect x="3" y="4" width="18" height="4.8" rx="1"/>
+            <rect x="3" y="10.2" width="18" height="4.8" rx="1"/>
+            <rect x="3" y="16.4" width="18" height="4.8" rx="1"/>
+          </svg>
+        </div>
+        <span class="tac-chevron">›</span>
       </div>
       <div class="tac-title">فحص الخوادم</div>
       <div class="tac-sub">أفضل مسار متاح</div>
     </div>
 
     <div class="tac-card" onclick="instantBoost()">
-      <div class="tac-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#18e079" stroke-width="2">
-          <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
-          <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
-        </svg>
+      <div class="tac-top">
+        <div class="tac-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#18e079" stroke-width="2">
+            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+            <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+          </svg>
+        </div>
+        <span class="tac-chevron">›</span>
       </div>
       <div class="tac-title">التسريع</div>
       <div class="tac-sub">تحسين الاتصال</div>
     </div>
 
     <div class="tac-card" onclick="showToast('عرض سجل الجلسات والاتصالات')">
-      <div class="tac-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#18e079" stroke-width="2">
-          <rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/>
-        </svg>
+      <div class="tac-top">
+        <div class="tac-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#18e079" stroke-width="2">
+            <rect x="4" y="3" width="16" height="18" rx="2"/>
+            <line x1="8" y1="8" x2="16" y2="8"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+            <line x1="8" y1="16" x2="12.5" y2="16"/>
+          </svg>
+        </div>
+        <span class="tac-chevron">›</span>
       </div>
       <div class="tac-title">عرض السجل</div>
       <div class="tac-sub">تفاصيل كاملة</div>
     </div>
 
     <div class="tac-card" onclick="showToast('إدارة ملفات تعريف الألعاب')">
-      <div class="tac-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#25d0e6" stroke-width="2">
-          <circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="18" cy="11" r="2.5"/>
-        </svg>
+      <div class="tac-top">
+        <div class="tac-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#25d0e6" stroke-width="2">
+            <circle cx="9" cy="7.5" r="3.5"/>
+            <path d="M3.5 20v-1.5a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4V20"/>
+            <circle cx="17.5" cy="10.5" r="2.3"/>
+          </svg>
+        </div>
+        <span class="tac-chevron">›</span>
       </div>
       <div class="tac-title">إدارة الملفات التعريف</div>
       <div class="tac-sub">إعدادات الألعاب</div>
     </div>
 
     <div class="tac-card" onclick="showToast('تخصيص إعدادات الشبكة و DNS')">
-      <div class="tac-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#25d0e6" stroke-width="2">
-          <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="#25d0e6"/>
-        </svg>
+      <div class="tac-top">
+        <div class="tac-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#25d0e6" stroke-width="2">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+            <circle cx="12" cy="20" r="1.2" fill="#25d0e6"/>
+          </svg>
+        </div>
+        <span class="tac-chevron">›</span>
       </div>
       <div class="tac-title">إعدادات الشبكة</div>
       <div class="tac-sub">تخصيص الشبكة</div>
@@ -557,17 +801,17 @@
   <!-- الفوتر -->
   <footer class="footer-bar">
     <button class="side-action" onclick="showToast('إصدار الوحش 1.0 - محرك تسريع الشبكة')">
-      <span style="font-size:18px;">ⓘ</span>
+      <span style="font-size:17px;">ⓘ</span>
       <span>معلومات</span>
     </button>
 
     <button class="boost-main-btn" onclick="instantBoost()">
       <span>تشغيل التحسين الفوري</span>
-      <span>▶</span>
+      <span style="font-size:13px;">▶</span>
     </button>
 
     <button class="side-action" onclick="showToast('إحصائيات الاستقرار: 99.4%')">
-      <span style="font-size:18px;">📊</span>
+      <span style="font-size:17px;">📊</span>
       <span>إحصائيات</span>
     </button>
   </footer>
@@ -575,120 +819,162 @@
   <div id="toast" class="toast"></div>
 
 <script>
-  // رسم المنحنى اللحظي للبينغ والجيتر
   const canvas = document.getElementById('liveChart');
   const ctx = canvas.getContext('2d');
-  let pingData = [28, 22, 33, 21, 25, 16, 12, 15, 12];
-  let jitterData = [12, 6, 13, 8, 5, 2, 1, 3, 1];
+
+  // بيانات واضحة بمقياس 0 إلى 55 لتظهر تموجات المنحنى بوضوح
+  let pingData = [29, 21, 34, 22, 26, 15, 12, 16, 12];
+  let jitterData = [14, 7, 15, 9, 6, 3, 1, 4, 1];
 
   function resizeCanvas() {
     const rect = canvas.parentElement.getBoundingClientRect();
-    canvas.width = rect.width * window.devicePixelRatio;
-    canvas.height = rect.height * window.devicePixelRatio;
-    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawChart();
   }
 
   function drawChart() {
     const w = canvas.parentElement.clientWidth;
     const h = canvas.parentElement.clientHeight;
+    if (!w || !h) return;
+
     ctx.clearRect(0, 0, w, h);
 
-    const padLeft = 24;
+    const padLeft = 22;
     const padRight = 38;
     const padTop = 10;
-    const padBottom = 14;
-    const plotW = w - padLeft - padRight;
-    const plotH = h - padTop - padBottom;
+    const padBottom = 10;
+    const plotW = Math.max(20, w - padLeft - padRight);
+    const plotH = Math.max(20, h - padTop - padBottom);
+    const maxScale = 55;
 
-    // خطوط الشبكة الأفقية (10, 30, 50)
     const levels = [50, 30, 10];
-    ctx.font = '10px Cairo';
-    ctx.fillStyle = '#8ea5ad';
+    ctx.font = '700 9.5px Cairo, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+
     levels.forEach(val => {
-      const y = padTop + plotH - ((val / 55) * plotH);
-      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      const y = padTop + plotH - ((val / maxScale) * plotH);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(padLeft, y);
       ctx.lineTo(w - padRight, y);
       ctx.stroke();
-      ctx.fillText(val, 2, y + 3);
+
+      ctx.fillStyle = '#8fa5ad';
+      ctx.fillText(String(val), padLeft - 4, y);
     });
 
-    function plotLine(data, color, fillGrad) {
+    function drawSeries(data, strokeColor, fillTop, fillBottom) {
       const stepX = plotW / (data.length - 1);
+      const pts = data.map((v, i) => ({
+        x: padLeft + i * stepX,
+        y: padTop + plotH - ((Math.max(0, Math.min(maxScale, v)) / maxScale) * plotH)
+      }));
+
+      // تعبئة متدرجة أسفل المنحنى
+      const grad = ctx.createLinearGradient(0, padTop, 0, padTop + plotH);
+      grad.addColorStop(0, fillTop);
+      grad.addColorStop(1, fillBottom);
+
       ctx.beginPath();
-      data.forEach((v, i) => {
-        const x = padLeft + i * stepX;
-        const y = padTop + plotH - ((v / 55) * plotH);
-        if (i === 0) ctx.moveTo(x, y);
+      pts.forEach((pt, i) => {
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
         else {
-          const prevX = padLeft + (i - 1) * stepX;
-          const prevY = padTop + plotH - ((data[i - 1] / 55) * plotH);
-          const cx = (prevX + x) / 2;
-          ctx.bezierCurveTo(cx, prevY, cx, y, x, y);
+          const prev = pts[i - 1];
+          const cx = (prev.x + pt.x) / 2;
+          ctx.bezierCurveTo(cx, prev.y, cx, pt.y, pt.x, pt.y);
         }
       });
+      ctx.lineTo(pts[pts.length - 1].x, padTop + plotH);
+      ctx.lineTo(pts[0].x, padTop + plotH);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
 
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2.5;
-      ctx.shadowColor = color;
-      ctx.shadowBlur = 8;
+      // خط المنحنى
+      ctx.beginPath();
+      pts.forEach((pt, i) => {
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
+        else {
+          const prev = pts[i - 1];
+          const cx = (prev.x + pt.x) / 2;
+          ctx.bezierCurveTo(cx, prev.y, cx, pt.y, pt.x, pt.y);
+        }
+      });
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 2.4;
+      ctx.shadowColor = strokeColor;
+      ctx.shadowBlur = 7;
       ctx.stroke();
       ctx.shadowBlur = 0;
 
-      // نقطة النهاية + شارة القيمة
+      // نقطة النهاية وشارة القيمة
+      const lastPt = pts[pts.length - 1];
       const lastVal = data[data.length - 1];
-      const lastX = padLeft + plotW;
-      const lastY = padTop + plotH - ((lastVal / 55) * plotH);
 
-      ctx.fillStyle = color;
+      ctx.fillStyle = strokeColor;
       ctx.beginPath();
-      ctx.arc(lastX, lastY, 4, 0, Math.PI * 2);
+      ctx.arc(lastPt.x, lastPt.y, 3.6, 0, Math.PI * 2);
       ctx.fill();
 
-      // مربع القيمة
-      ctx.fillStyle = 'rgba(15, 36, 40, 0.95)';
-      ctx.strokeStyle = color;
+      const badgeX = lastPt.x + 5;
+      const badgeY = Math.max(padTop + 7, Math.min(padTop + plotH - 7, lastPt.y));
+
+      ctx.fillStyle = 'rgba(11, 28, 33, 0.96)';
+      ctx.strokeStyle = strokeColor;
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(lastX + 6, lastY - 9, 32, 18, 4);
+      ctx.roundRect(badgeX, badgeY - 7.5, 31, 15, 4);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 9px Cairo';
-      ctx.fillText(lastVal + ' ms', lastX + 8, lastY + 3);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 8.5px Cairo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(lastVal + ' ms', badgeX + 15.5, badgeY + 0.5);
     }
 
-    plotLine(pingData, '#18e079');
-    plotLine(jitterData, '#25d0e6');
+    drawSeries(pingData, '#18e079', 'rgba(24, 224, 121, 0.24)', 'rgba(24, 224, 121, 0.0)');
+    drawSeries(jitterData, '#25d0e6', 'rgba(37, 208, 230, 0.16)', 'rgba(37, 208, 230, 0.0)');
   }
 
-  // تحديث حي كل ثانيتين
   setInterval(() => {
-    const nextPing = Math.max(9, Math.min(24, pingData[pingData.length - 1] + Math.floor(Math.random() * 5) - 2));
-    const nextJitter = Math.max(1, Math.min(5, jitterData[jitterData.length - 1] + Math.floor(Math.random() * 3) - 1));
-    pingData.shift(); pingData.push(nextPing);
-    jitterData.shift(); jitterData.push(nextJitter);
+    const prevPing = pingData[pingData.length - 1];
+    const prevJitter = jitterData[jitterData.length - 1];
+    const nextPing = Math.max(10, Math.min(28, prevPing + Math.floor(Math.random() * 7) - 3));
+    const nextJitter = Math.max(1, Math.min(8, prevJitter + Math.floor(Math.random() * 5) - 2));
+
+    pingData.shift();
+    pingData.push(nextPing);
+    jitterData.shift();
+    jitterData.push(nextJitter);
+
+    const diffPing = nextPing - prevPing;
+    const diffJitter = nextJitter - prevJitter;
 
     document.getElementById('pingVal').innerHTML = `${nextPing} <small>ms</small>`;
     document.getElementById('jitterVal').innerHTML = `${nextJitter} <small>ms</small>`;
+    document.getElementById('pingDelta').innerText = (diffPing <= 0 ? '▼' : '▲') + diffPing;
+    document.getElementById('jitterDelta').innerText = (diffJitter <= 0 ? '▼' : '▲') + diffJitter;
     document.getElementById('serverPing').innerText = `${nextPing} ms`;
+
     drawChart();
   }, 2000);
 
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
 
-  // تفاعلات الأزرار
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.innerText = msg;
     t.classList.add('show');
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    window._toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
   }
 
   function toggleAutoSwitch(el) {
@@ -725,11 +1011,14 @@
 
   function instantBoost() {
     showToast('⚡ تم تشغيل التحسين الفوري وتقليل زمن الاستجابة!');
-    pingData.shift(); pingData.push(10);
-    jitterData.shift(); jitterData.push(1);
-    document.getElementById('pingVal').innerHTML = `10 <small>ms</small>`;
+    pingData.shift();
+    pingData.push(11);
+    jitterData.shift();
+    jitterData.push(1);
+
+    document.getElementById('pingVal').innerHTML = `11 <small>ms</small>`;
     document.getElementById('jitterVal').innerHTML = `1 <small>ms</small>`;
-    document.getElementById('serverPing').innerText = `10 ms`;
+    document.getElementById('serverPing').innerText = `11 ms`;
     drawChart();
   }
 </script>
